@@ -1,0 +1,22 @@
+[package]
+name = "birdeye-openapi"
+version = "0.1.0"
+authors = ["OpenAPI Generator team and contributors"]
+description = "Merged spec compiled from docs.birdeye.so per-endpoint OpenAPI documents."
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.13", features = [
+  "json",
+  "multipart",
+  "query",
+  "form",
+] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_repr = "0.1"
+url = "2.5"
+
+[dev-dependencies]
+tokio = { version = "1.52.3", features = ["macros", "rt-multi-thread"] }
