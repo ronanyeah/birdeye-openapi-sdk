@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## get_defi_v3_token_meme_detail_single
 
-> models::CommonResponseType get_defi_v3_token_meme_detail_single(address, x_chain)
+> models::DefiMemeDetailSchemaResponse get_defi_v3_token_meme_detail_single(address, x_chain)
 Meme Token Detail - Single
 
 Get detail of given meme token
@@ -26,7 +26,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::DefiMemeDetailSchemaResponse**](DefiMemeDetailSchemaResponse.md)
 
 ### Authorization
 
@@ -42,7 +42,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_v3_token_meme_list
 
-> models::TraversableArrayOfObjectResponseType get_defi_v3_token_meme_list(sort_by, sort_type, x_chain, source, creator, platform_id, graduated, min_progress_percent, max_progress_percent, min_graduated_time, max_graduated_time, min_creation_time, max_creation_time, min_liquidity, max_liquidity, min_market_cap, max_market_cap, min_fdv, max_fdv, min_recent_listing_time, max_recent_listing_time, min_last_trade_unix_time, max_last_trade_unix_time, min_holder, min_volume_1m_usd, min_volume_5m_usd, min_volume_30m_usd, min_volume_1h_usd, min_volume_2h_usd, min_volume_4h_usd, min_volume_8h_usd, min_volume_24h_usd, min_volume_7d_usd, min_volume_30d_usd, min_volume_1m_change_percent, min_volume_5m_change_percent, min_volume_30m_change_percent, min_volume_1h_change_percent, min_volume_2h_change_percent, min_volume_4h_change_percent, min_volume_8h_change_percent, min_volume_24h_change_percent, min_volume_7d_change_percent, min_volume_30d_change_percent, min_price_change_1m_percent, min_price_change_5m_percent, min_price_change_30m_percent, min_price_change_1h_percent, min_price_change_2h_percent, min_price_change_4h_percent, min_price_change_8h_percent, min_price_change_24h_percent, min_price_change_7d_percent, min_price_change_30d_percent, min_trade_1m_count, min_trade_5m_count, min_trade_30m_count, min_trade_1h_count, min_trade_2h_count, min_trade_4h_count, min_trade_8h_count, min_trade_24h_count, min_trade_7d_count, min_trade_30d_count, min_global_fees_paid, offset, limit)
+> models::DefiMemeListSchemaResponse get_defi_v3_token_meme_list(sort_by, sort_type, x_chain, source, creator, platform_id, graduated, min_progress_percent, max_progress_percent, min_graduated_time, max_graduated_time, min_creation_time, max_creation_time, min_liquidity, max_liquidity, min_market_cap, max_market_cap, min_fdv, max_fdv, min_recent_listing_time, max_recent_listing_time, min_last_trade_unix_time, max_last_trade_unix_time, min_holder, min_volume_1m_usd, min_volume_5m_usd, min_volume_30m_usd, min_volume_1h_usd, min_volume_2h_usd, min_volume_4h_usd, min_volume_8h_usd, min_volume_24h_usd, min_volume_7d_usd, min_volume_30d_usd, min_volume_1m_change_percent, min_volume_5m_change_percent, min_volume_30m_change_percent, min_volume_1h_change_percent, min_volume_2h_change_percent, min_volume_4h_change_percent, min_volume_8h_change_percent, min_volume_24h_change_percent, min_volume_7d_change_percent, min_volume_30d_change_percent, min_price_change_1m_percent, min_price_change_5m_percent, min_price_change_30m_percent, min_price_change_1h_percent, min_price_change_2h_percent, min_price_change_4h_percent, min_price_change_8h_percent, min_price_change_24h_percent, min_price_change_7d_percent, min_price_change_30d_percent, min_trade_1m_count, min_trade_5m_count, min_trade_30m_count, min_trade_1h_count, min_trade_2h_count, min_trade_4h_count, min_trade_8h_count, min_trade_24h_count, min_trade_7d_count, min_trade_30d_count, min_global_fees_paid, offset, limit)
 Meme Token - List
 
 Get list of meme tokens
@@ -122,7 +122,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::DefiMemeListSchemaResponse**](DefiMemeListSchemaResponse.md)
 
 ### Authorization
 

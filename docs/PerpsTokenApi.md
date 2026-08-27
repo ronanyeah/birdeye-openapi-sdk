@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## get_perps_v1_token_liquidation_map
 
-> models::CommonResponseType get_perps_v1_token_liquidation_map(token, x_perp)
+> models::PerpTokenLiquidationMapResponse get_perps_v1_token_liquidation_map(token, x_perp)
 Perps - Token Liquidation Map
 
 
@@ -28,7 +28,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::PerpTokenLiquidationMapResponse**](PerpTokenLiquidationMapResponse.md)
 
 ### Authorization
 
@@ -44,7 +44,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_perps_v1_token_list
 
-> models::CommonResponseType get_perps_v1_token_list(x_perp, time_frame, sort_by, sort_type, offset, limit)
+> models::PerpTokenListResponse get_perps_v1_token_list(x_perp, time_frame, sort_by, sort_type, offset, limit)
 Perps - Token List
 
 
@@ -63,7 +63,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::PerpTokenListResponse**](PerpTokenListResponse.md)
 
 ### Authorization
 
@@ -79,7 +79,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_perps_v1_token_open_positions
 
-> models::CommonResponseType get_perps_v1_token_open_positions(token, x_perp, sort_by, sort_type, offset, limit)
+> models::PerpTokenOpenPositionsResponse get_perps_v1_token_open_positions(token, x_perp, sort_by, sort_type, offset, limit)
 Perps - Token Open Positions
 
 
@@ -98,7 +98,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::PerpTokenOpenPositionsResponse**](PerpTokenOpenPositionsResponse.md)
 
 ### Authorization
 
@@ -114,7 +114,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_perps_v1_token_overview
 
-> models::CommonResponseType get_perps_v1_token_overview(token, x_perp)
+> models::PerpTokenOverviewResponse get_perps_v1_token_overview(token, x_perp)
 Perps - Token Overview
 
 
@@ -129,7 +129,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::PerpTokenOverviewResponse**](PerpTokenOverviewResponse.md)
 
 ### Authorization
 

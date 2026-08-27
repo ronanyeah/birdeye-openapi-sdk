@@ -22,7 +22,7 @@ Retrieve the creation transaction information of a specified token
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **address** | **String** | The address of the token contract. | [required] |
-**x_chain** | Option<**String**> | Solana, BSC, Base, Ethereum, Monad networks only. |  |[default to solana]
+**x_chain** | Option<**String**> | Solana, BSC, Base, Ethereum, Monad, Robinhood networks only. |  |[default to solana]
 
 ### Return type
 

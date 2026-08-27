@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## get_defi_token_security
 
-> models::CommonResponseType get_defi_token_security(address, x_chain)
+> models::DefiTokenSecurityResponse get_defi_token_security(address, x_chain)
 Token - Security
 
 Retrieve security information of a specified token.
@@ -25,7 +25,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::DefiTokenSecurityResponse**](DefiTokenSecurityResponse.md)
 
 ### Authorization
 

@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 ## get_defi_token_overview
 
-> models::CommonResponseType get_defi_token_overview(address, x_chain, frames, ui_amount_mode)
+> models::DefiTokenOverviewResponse get_defi_token_overview(address, x_chain, frames, ui_amount_mode)
 Token - Overview
 
 Retrieve stats of a specified token.
@@ -39,7 +39,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::DefiTokenOverviewResponse**](DefiTokenOverviewResponse.md)
 
 ### Authorization
 
@@ -55,7 +55,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_v3_pair_overview_multiple
 
-> models::CommonResponseType get_defi_v3_pair_overview_multiple(list_address, x_chain, ui_amount_mode)
+> models::PairOverviewMultipleResponse get_defi_v3_pair_overview_multiple(list_address, x_chain, ui_amount_mode)
 Pair - Pair Overview (Multiple)
 
 Retrieve stats of multiple pairs. Maximum 20 addresses.
@@ -71,7 +71,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::PairOverviewMultipleResponse**](PairOverviewMultipleResponse.md)
 
 ### Authorization
 
@@ -87,7 +87,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_v3_pair_overview_single
 
-> models::CommonResponseType get_defi_v3_pair_overview_single(address, x_chain, ui_amount_mode)
+> models::PairOverviewSingleResponse get_defi_v3_pair_overview_single(address, x_chain, ui_amount_mode)
 Pair - Pair Overview (Single)
 
 Retrieve stats of a specified pair.
@@ -103,7 +103,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::PairOverviewSingleResponse**](PairOverviewSingleResponse.md)
 
 ### Authorization
 
@@ -278,7 +278,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_v3_token_meta_data_multiple
 
-> models::CommonResponseType get_defi_v3_token_meta_data_multiple(list_address, x_chain)
+> models::DefiTokenMetadataMultipleResponse get_defi_v3_token_meta_data_multiple(list_address, x_chain)
 Token - Metadata (Multiple)
 
 Retrieve metadata of multiple tokens. Maximum 50 addresses.
@@ -293,7 +293,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::DefiTokenMetadataMultipleResponse**](DefiTokenMetadataMultipleResponse.md)
 
 ### Authorization
 

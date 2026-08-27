@@ -111,10 +111,12 @@ impl From<&str> for ContentType {
     }
 }
 
+pub mod account_api;
 pub mod alltime_history_api;
 pub mod balance_transfer_api;
 pub mod blockchain_api;
 pub mod creation_trending_api;
+pub mod dex_protocol_api;
 pub mod global_fees_paid_api;
 pub mod holder_api;
 pub mod meme_api;
@@ -125,8 +127,11 @@ pub mod search_utils_api;
 pub mod security_api;
 pub mod smart_money_api;
 pub mod stats_api;
+pub mod token_api;
 pub mod token_market_list_api;
+pub mod transaction_api;
 pub mod transactions_api;
+pub mod wallet_identity_api;
 pub mod wallet_networth_pn_l_api;
 
 pub mod configuration;

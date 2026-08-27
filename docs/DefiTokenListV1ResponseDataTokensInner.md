@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **decimals** | Option<**i32**> |  | [optional]
 **last_trade_unix_time** | Option<**i32**> |  | [optional]
 **liquidity** | Option<**f64**> |  | [optional]
-**logo_uri** | Option<**String**> |  | [optional]
+**logo_uri_alt** | Option<**String**> |  | [optional]
 **mc** | Option<**f64**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **symbol** | Option<**String**> |  | [optional]

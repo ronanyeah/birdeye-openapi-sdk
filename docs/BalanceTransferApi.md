@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## get_v1_wallet_token_balance
 
-> models::CommonResponseType get_v1_wallet_token_balance(x_chain, wallet, token_address, ui_amount_mode)
+> models::WalletTokenSingleResponseSchema get_v1_wallet_token_balance(x_chain, wallet, token_address, ui_amount_mode)
 Wallet - Token Balance (Beta)
 
 Retrieve the balance of a token in a wallet.
@@ -28,12 +28,12 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **x_chain** | **String** | A chain name listed in supported networks. | [required] |[default to solana]
 **wallet** | **String** | The address of a wallet. | [required] |
-**token_address** | **String** | The address of a token. | [required] |
+**token_address** | **String** | Token mint address. | [required] |
 **ui_amount_mode** | Option<**String**> | Indicate whether to use the scaled amount for scaled ui amount tokens. Only support solana |  |[default to scaled]
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::WalletTokenSingleResponseSchema**](WalletTokenSingleResponseSchema.md)
 
 ### Authorization
 
@@ -49,7 +49,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_wallet_v2_balance_change
 
-> models::CommonResponseType get_wallet_v2_balance_change(address, x_chain, token_address, time_from, time_to, r#type, change_type, offset, limit, ui_amount_mode)
+> models::WalletBalanceChangeResponseSchema get_wallet_v2_balance_change(address, x_chain, token_address, time_from, time_to, r#type, change_type, offset, limit, ui_amount_mode)
 Wallet - Balance Change
 
 Retrieve the balance change history of a wallet.
@@ -72,7 +72,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::WalletBalanceChangeResponseSchema**](WalletBalanceChangeResponseSchema.md)
 
 ### Authorization
 
@@ -88,7 +88,7 @@ Name | Type | Description  | Required | Notes
 
 ## post_token_v1_transfer
 
-> models::CommonResponseType post_token_v1_transfer(token_transfer_body, x_chain)
+> models::TransferListResponseSchema post_token_v1_transfer(token_transfer_body, x_chain)
 Token - Transfer List
 
 Retrieve the transfer history of a specified token
@@ -103,7 +103,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::TransferListResponseSchema**](TransferListResponseSchema.md)
 
 ### Authorization
 
@@ -119,7 +119,7 @@ Name | Type | Description  | Required | Notes
 
 ## post_token_v1_transfer_total
 
-> models::CommonResponseType post_token_v1_transfer_total(total_token_transfer_body, x_chain)
+> models::TotalTransferResponseSchema post_token_v1_transfer_total(total_token_transfer_body, x_chain)
 Token - Transfer Total
 
 Retrieve the total number of transfers for a specified token.
@@ -134,7 +134,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::TotalTransferResponseSchema**](TotalTransferResponseSchema.md)
 
 ### Authorization
 
@@ -150,7 +150,7 @@ Name | Type | Description  | Required | Notes
 
 ## post_wallet_v2_token_balance
 
-> models::CommonResponseType post_wallet_v2_token_balance(wallet_token_balance_body, x_chain)
+> models::WalletTokenBalanceListResponseSchema post_wallet_v2_token_balance(wallet_token_balance_body, x_chain)
 Wallet - Tokens Balance
 
 Retrieve the balances of a list of tokens in a wallet.
@@ -165,7 +165,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::WalletTokenBalanceListResponseSchema**](WalletTokenBalanceListResponseSchema.md)
 
 ### Authorization
 
@@ -181,7 +181,7 @@ Name | Type | Description  | Required | Notes
 
 ## post_wallet_v2_transfer
 
-> models::CommonResponseType post_wallet_v2_transfer(wallet_transfer_body, x_chain)
+> models::TransferListResponseSchema post_wallet_v2_transfer(wallet_transfer_body, x_chain)
 Wallet - Transfer
 
 Retrieve list transfer of the wallet.
@@ -196,7 +196,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::TransferListResponseSchema**](TransferListResponseSchema.md)
 
 ### Authorization
 
@@ -212,7 +212,7 @@ Name | Type | Description  | Required | Notes
 
 ## post_wallet_v2_transfer_total
 
-> models::CommonResponseType post_wallet_v2_transfer_total(total_wallet_transfer_body, x_chain)
+> models::TotalTransferResponseSchema post_wallet_v2_transfer_total(total_wallet_transfer_body, x_chain)
 Wallet - Transfer total
 
 Retrieve total transfer of the wallet.
@@ -227,7 +227,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::TotalTransferResponseSchema**](TotalTransferResponseSchema.md)
 
 ### Authorization
 

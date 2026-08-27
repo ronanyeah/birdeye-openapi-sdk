@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 ## get_perps_v1_wallet_list
 
-> models::CommonResponseType get_perps_v1_wallet_list(x_perp, last_trade_duration, sort_by, sort_type, offset, limit)
+> models::PerpWalletListResponse get_perps_v1_wallet_list(x_perp, last_trade_duration, sort_by, sort_type, offset, limit)
 Perps - Wallet List
 
 
@@ -31,7 +31,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::PerpWalletListResponse**](PerpWalletListResponse.md)
 
 ### Authorization
 
@@ -47,7 +47,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_perps_v1_wallet_open_positions
 
-> models::CommonResponseType get_perps_v1_wallet_open_positions(wallet, x_perp)
+> models::PerpWalletOpenPositionsResponse get_perps_v1_wallet_open_positions(wallet, x_perp)
 Perps - Wallet Open Positions
 
 
@@ -62,7 +62,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::PerpWalletOpenPositionsResponse**](PerpWalletOpenPositionsResponse.md)
 
 ### Authorization
 
@@ -78,7 +78,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_perps_v1_wallet_overview
 
-> models::CommonResponseType get_perps_v1_wallet_overview(wallet, x_perp)
+> models::PerpWalletOverviewResponse get_perps_v1_wallet_overview(wallet, x_perp)
 Perps - Wallet Overview
 
 
@@ -93,7 +93,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::PerpWalletOverviewResponse**](PerpWalletOverviewResponse.md)
 
 ### Authorization
 

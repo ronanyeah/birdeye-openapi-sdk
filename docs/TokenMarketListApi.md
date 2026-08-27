@@ -131,7 +131,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **sort_by** | **String** | Specify the sort field. | [required] |[default to liquidity]
 **sort_type** | **String** | Specify the sort order. | [required] |[default to desc]
-**x_chain** | Option<**String**> | Solana, Base, BSC, Ethereum, Monad network. |  |[default to solana]
+**x_chain** | Option<**String**> | Solana, Base, BSC, Ethereum, Monad, Fogo, Mantle, Hyperevm, Megaeth, Robinhood network. |  |[default to solana]
 **min_liquidity** | Option<**f64**> | Specify the lower bound of liquidity. Filter for records with liquidity greater than the minimum liquidity value, including those with liquidity equal to the minimum. |  |
 **max_liquidity** | Option<**f64**> | Specify the upper bound of liquidity. Filter for records with liquidity less than the maximum liquidity value, including those with liquidity equal to the maximum. |  |
 **min_market_cap** | Option<**f64**> | Specify the lower bound of market cap. Filter for records with market cap greater than the minimum market cap value, including those with market cap equal to the minimum. |  |
@@ -218,7 +218,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **sort_by** | **String** | Specify the sort field. | [required] |[default to liquidity]
 **sort_type** | **String** | Specify the sort order. | [required] |[default to desc]
-**x_chain** | Option<**String**> | Solana, Base, BSC, Ethereum, Monad network. |  |[default to solana]
+**x_chain** | Option<**String**> | Solana, Base, BSC, Ethereum, Monad, Fogo, Mantle, Hyperevm, Megaeth, Robinhood network. |  |[default to solana]
 **limit** | Option<**i32**> | Number of items per page. |  |[default to 5000]
 **scroll_id** | Option<**String**> | Assign scroll_id to continue fetching data from previous scroll request |  |
 **min_liquidity** | Option<**f64**> | Specify the lower bound of liquidity. Filter for records with liquidity greater than the minimum liquidity value, including those with liquidity equal to the minimum. |  |

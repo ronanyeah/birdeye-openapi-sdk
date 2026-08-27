@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **address** | Option<**String**> |  | [optional]
 **decimals** | Option<**i32**> |  | [optional]
 **liquidity** | Option<**f64**> |  | [optional]
-**logo_uri** | Option<**String**> |  | [optional]
+**logo_uri_alt** | Option<**String**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **symbol** | Option<**String**> |  | [optional]
 **volume24h_usd** | Option<**f64**> |  | [optional]

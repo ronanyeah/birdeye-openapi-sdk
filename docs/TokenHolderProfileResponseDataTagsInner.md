@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **buy_volume_usd** | Option<**String**> | Total buy volume in USD by wallets with this tag | [optional]
 **sell_volume_usd** | Option<**String**> | Total sell volume in USD by wallets with this tag | [optional]
 **avg_buy_price** | Option<**String**> | Average buy price in USD across all wallets with this tag | [optional]
-**pnl** | Option<**String**> | Unrealized PnL in USD for wallets with this tag (negative = loss) | [optional]
+**pnl** | Option<**String**> | Total PnL in USD for wallets with this tag, realized and unrealized combined | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

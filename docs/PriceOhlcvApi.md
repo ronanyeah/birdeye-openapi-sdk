@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 ## get_defi_historical_price_unix
 
-> get_defi_historical_price_unix(address, x_chain, unixtime, ui_amount_mode)
+> models::CommonResponseType get_defi_historical_price_unix(address, x_chain, unixtime, ui_amount_mode)
 Price - Historical by unix time
 
 Retrieve historical price by unix timestamp.
@@ -42,7 +42,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
- (empty response body)
+[**models::CommonResponseType**](CommonResponseType.md)
 
 ### Authorization
 
@@ -128,7 +128,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_ohlcv
 
-> models::DefiOhlcvResponse get_defi_ohlcv(address, r#type, time_from, time_to, x_chain, currency, ui_amount_mode)
+> models::DefiOhlcvResponse get_defi_ohlcv(address, r#type, time_from, time_to, x_chain, currency, chart_type, ui_amount_mode)
 OHLCV
 
 Retrieve candlestick data in OHLCV format of a specified token. Maximum 1000 records.
@@ -144,6 +144,7 @@ Name | Type | Description  | Required | Notes
 **time_to** | **i32** | Specify the end time using unix timestamps in seconds | [required] |
 **x_chain** | Option<**String**> | A chain name listed in supported networks. |  |[default to solana]
 **currency** | Option<**String**> | Currency in which OHLCV data is presented. Choose between usd or native token. |  |[default to usd]
+**chart_type** | Option<**String**> | Display OHLC as token price or market cap. mcap mode only applies to token OHLCV on Solana and falls back to price if supply is unavailable. Default: price |  |[default to price]
 **ui_amount_mode** | Option<**String**> | Indicate whether to use the scaled amount for scaled ui amount tokens. Only support solana |  |[default to raw]
 
 ### Return type
@@ -405,7 +406,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_v3_ohlcv
 
-> models::DefiOhlcvV3Response get_defi_v3_ohlcv(address, r#type, time_from, time_to, x_chain, currency, ui_amount_mode, mode, count_limit, padding, outlier)
+> models::DefiOhlcvV3Response get_defi_v3_ohlcv(address, r#type, time_from, time_to, x_chain, currency, chart_type, ui_amount_mode, mode, count_limit, padding, outlier)
 OHLCV V3
 
 Retrieve candlestick data in OHLCV format of a specified token. Maximum 5000 records. Compared to v1: Added 1s, 15s, and 30s intervals and no candle padding
@@ -419,8 +420,9 @@ Name | Type | Description  | Required | Notes
 **r#type** | **String** | OHLCV V3 time frame. | [required] |
 **time_from** | **i32** | Specify the start time using unix timestamps in seconds | [required] |
 **time_to** | **i32** | Specify the end time using unix timestamps in seconds | [required] |
-**x_chain** | Option<**String**> | Solana, Base, BSC, Ethereum, Monad network only. |  |[default to solana]
+**x_chain** | Option<**String**> | A chain name listed in supported networks. |  |[default to solana]
 **currency** | Option<**String**> | Currency in which OHLCV data is presented. Choose between usd or native token. |  |[default to usd]
+**chart_type** | Option<**String**> | Display OHLC as token price or market cap. mcap mode only applies to token OHLCV on Solana and falls back to price if supply is unavailable. Default: price |  |[default to price]
 **ui_amount_mode** | Option<**String**> | Indicate whether to use the scaled amount for scaled ui amount tokens. Only support solana |  |[default to raw]
 **mode** | Option<**String**> | Select either range (time range) or count (number of candles). If mode is count, time_from and time_to params must exist but not both. Default: range |  |
 **count_limit** | Option<**i32**> | Specify the maximum candles returned. Only used with mode \"count\". Default: 5000 |  |
@@ -459,7 +461,7 @@ Name | Type | Description  | Required | Notes
 **r#type** | **String** | OHLCV V3 time frame. | [required] |
 **time_from** | **i32** | Specify the start time using unix timestamps in seconds | [required] |
 **time_to** | **i32** | Specify the end time using unix timestamps in seconds | [required] |
-**x_chain** | Option<**String**> | Solana, Base, BSC, Ethereum, Monad network only. |  |[default to solana]
+**x_chain** | Option<**String**> | Solana, Base, BSC, Ethereum, Monad, Fogo, Mantle, Hyperevm, Megaeth, Robinhood  network. |  |[default to solana]
 **mode** | Option<**String**> | Select either range (time range) or count (number of candles). If mode is count, time_from and time_to params must exist but not both. Default: range |  |
 **count_limit** | Option<**i32**> | Specify the maximum candles returned. Only used with mode \"count\". Default: 5000 |  |
 **padding** | Option<**bool**> | Indicate whether to use padding on empty candles. Default: false |  |

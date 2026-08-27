@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## get_smart_money_v1_token_list
 
-> models::CommonResponseType get_smart_money_v1_token_list(x_chain, interval, trader_style, sort_by, sort_type, offset, limit)
+> models::SmartMoneyTokenListResponse get_smart_money_v1_token_list(x_chain, interval, trader_style, sort_by, sort_type, offset, limit)
 Smart Money - Token List
 
 Returns tokens identified via smart money traders, segmented by trader style and risk appetite.
@@ -20,7 +20,7 @@ Returns tokens identified via smart money traders, segmented by trader style and
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**x_chain** | Option<**String**> | Solana network only. |  |[default to solana]
+**x_chain** | Option<**String**> | The chain support PNL data. |  |[default to solana]
 **interval** | Option<**String**> |  |  |[default to 1d]
 **trader_style** | Option<**String**> |  |  |[default to all]
 **sort_by** | Option<**String**> |  |  |[default to smart_traders_no]
@@ -30,7 +30,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::SmartMoneyTokenListResponse**](SmartMoneyTokenListResponse.md)
 
 ### Authorization
 

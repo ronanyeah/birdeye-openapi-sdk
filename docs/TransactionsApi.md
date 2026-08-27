@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 ## get_defi_txs_pair
 
-> models::TraversableArrayOfObjectResponseType get_defi_txs_pair(address, sort_type, x_chain, offset, limit, tx_type, ui_amount_mode)
+> models::LegacyPairTradeListResponse get_defi_txs_pair(address, sort_type, x_chain, offset, limit, tx_type, ui_amount_mode)
 Trades - Pair
 
 Retrieve a list of trades of a specified pair.
@@ -39,7 +39,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::LegacyPairTradeListResponse**](LegacyPairTradeListResponse.md)
 
 ### Authorization
 
@@ -55,7 +55,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_txs_pair_seek_by_time
 
-> models::TraversableArrayOfObjectResponseType get_defi_txs_pair_seek_by_time(address, x_chain, offset, limit, tx_type, before_time, after_time, ui_amount_mode)
+> models::LegacyPairTradeListResponse get_defi_txs_pair_seek_by_time(address, x_chain, offset, limit, tx_type, before_time, after_time, ui_amount_mode)
 Trades - Pair Seek By Time
 
 Retrieve a list of trades of a specified pair with time bound option.
@@ -76,7 +76,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::LegacyPairTradeListResponse**](LegacyPairTradeListResponse.md)
 
 ### Authorization
 
@@ -92,7 +92,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_txs_token
 
-> models::TraversableArrayOfObjectResponseType get_defi_txs_token(address, sort_type, x_chain, offset, limit, tx_type, ui_amount_mode)
+> models::LegacyTokenTradeListResponse get_defi_txs_token(address, sort_type, x_chain, offset, limit, tx_type, ui_amount_mode)
 Trades - Token
 
 Retrieve a list of trades of a specified token.
@@ -112,7 +112,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::LegacyTokenTradeListResponse**](LegacyTokenTradeListResponse.md)
 
 ### Authorization
 
@@ -128,7 +128,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_txs_token_seek_by_time
 
-> models::TraversableArrayOfObjectResponseType get_defi_txs_token_seek_by_time(address, x_chain, offset, limit, tx_type, before_time, after_time, ui_amount_mode)
+> models::LegacyTokenTradeListResponse get_defi_txs_token_seek_by_time(address, x_chain, offset, limit, tx_type, before_time, after_time, ui_amount_mode)
 Trades - Token Seek By Time
 
 Retrieve a list of trades of a specified token with time bound option.
@@ -149,7 +149,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::LegacyTokenTradeListResponse**](LegacyTokenTradeListResponse.md)
 
 ### Authorization
 
@@ -203,7 +203,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_v3_token_txs
 
-> models::TraversableArrayOfObjectResponseType get_defi_v3_token_txs(address, x_chain, offset, limit, sort_by, sort_type, tx_type, source, owner, pool_id, before_time, after_time, before_block_number, after_block_number, ui_amount_mode)
+> models::V3TradeListResponse get_defi_v3_token_txs(address, x_chain, offset, limit, sort_by, sort_type, tx_type, source, owner, pool_id, before_time, after_time, before_block_number, after_block_number, ui_amount_mode)
 Trades - Token (V3)
 
 Retrieve a list of trades with various filters of a specified token.
@@ -231,7 +231,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::V3TradeListResponse**](V3TradeListResponse.md)
 
 ### Authorization
 
@@ -247,7 +247,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_v3_token_txs_by_volume
 
-> models::TraversableArrayOfObjectResponseType get_defi_v3_token_txs_by_volume(token_address, volume_type, sort_type, x_chain, min_volume, max_volume, sort_by, tx_type, source, owner, before_time, after_time, ui_amount_mode, offset, limit)
+> models::V3TradeListResponse get_defi_v3_token_txs_by_volume(token_address, volume_type, sort_type, x_chain, min_volume, max_volume, sort_by, tx_type, source, owner, before_time, after_time, ui_amount_mode, offset, limit)
 Trades - Token Filtered By Volume (V3)
 
 Retrieve a list of trades with various filters of a specified token with volume (value).
@@ -275,7 +275,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::V3TradeListResponse**](V3TradeListResponse.md)
 
 ### Authorization
 
@@ -291,7 +291,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_v3_txs
 
-> models::TraversableArrayOfObjectResponseType get_defi_v3_txs(x_chain, offset, limit, sort_by, sort_type, tx_type, source, owner, pool_id, before_time, after_time, before_block_number, after_block_number, ui_amount_mode)
+> models::V3TradeListResponse get_defi_v3_txs(x_chain, offset, limit, sort_by, sort_type, tx_type, source, owner, pool_id, before_time, after_time, before_block_number, after_block_number, ui_amount_mode)
 Trades - All (V3)
 
 Retrieve a list of trades with various filters.
@@ -318,7 +318,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::V3TradeListResponse**](V3TradeListResponse.md)
 
 ### Authorization
 
@@ -334,7 +334,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_defi_v3_txs_recent
 
-> models::TraversableArrayOfObjectResponseType get_defi_v3_txs_recent(x_chain, offset, limit, tx_type, owner, before_time, after_time, before_block_number, after_block_number, ui_amount_mode)
+> models::V3TradeListResponse get_defi_v3_txs_recent(x_chain, offset, limit, tx_type, owner, before_time, after_time, before_block_number, after_block_number, ui_amount_mode)
 Trades - Recent (V3)
 
 Retrieve a list of recent trades.
@@ -357,7 +357,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::V3TradeListResponse**](V3TradeListResponse.md)
 
 ### Authorization
 
@@ -373,7 +373,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_trader_txs_seek_by_time
 
-> models::TraversableArrayOfObjectResponseType get_trader_txs_seek_by_time(address, x_chain, offset, limit, tx_type, before_time, after_time, ui_amount_mode)
+> models::V3TradeListResponse get_trader_txs_seek_by_time(address, x_chain, offset, limit, tx_type, before_time, after_time, ui_amount_mode)
 Trader - Trades Seek By Time
 
 Retrieve a list of trades of a trader with time bound option.
@@ -394,7 +394,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TraversableArrayOfObjectResponseType**](TraversableArrayOfObjectResponseType.md)
+[**models::V3TradeListResponse**](V3TradeListResponse.md)
 
 ### Authorization
 
