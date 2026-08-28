@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **creator_address** | Option<**String**> | Wallet or contract address identified as the token creator or deployer. | [optional]
-**creator_balance** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
-**creator_percentage** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
+**creator_balance** | Option<**serde_json::Value**> |  | [optional]
+**creator_percentage** | Option<**serde_json::Value**> |  | [optional]
 **owner_address** | Option<**String**> | Current token owner or privileged owner address, when the token standard exposes one. | [optional]
-**owner_balance** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
-**owner_percentage** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
-**total_supply** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
+**owner_balance** | Option<**serde_json::Value**> |  | [optional]
+**owner_percentage** | Option<**serde_json::Value**> |  | [optional]
+**total_supply** | Option<**serde_json::Value**> |  | [optional]
 **anti_whale_modifiable** | Option<**String**> | Flag indicating whether anti-whale restrictions can still be modified. | [optional]
 **buy_tax** | Option<**String**> | Configured buy tax, usually expressed as a stringified numeric value. | [optional]
 **can_take_back_ownership** | Option<**String**> | Flag indicating whether ownership can be reclaimed after renouncing or transferring it. | [optional]

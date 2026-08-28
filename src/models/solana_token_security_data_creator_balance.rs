@@ -12,15 +12,17 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// SolanaTokenSecurityDataCreatorBalance : Current token balance held by the creator address.
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct SolanaTokenSecurityDataCreatorBalance {
+/// Current token balance held by the creator address.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum SolanaTokenSecurityDataCreatorBalance {
+    Number(f64),
+    String(String),
 }
 
-impl SolanaTokenSecurityDataCreatorBalance {
-    /// Current token balance held by the creator address.
-    pub fn new() -> SolanaTokenSecurityDataCreatorBalance {
-        SolanaTokenSecurityDataCreatorBalance {
-        }
+impl Default for SolanaTokenSecurityDataCreatorBalance {
+    fn default() -> Self {
+        Self::Number(Default::default())
     }
 }
 

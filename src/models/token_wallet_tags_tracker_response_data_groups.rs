@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct TokenWalletTagsTrackerResponseDataGroups {
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Box<models::TokenWalletTagsTrackerResponseDataGroupsTags>>,
-    /// One series per exact tag set, keyed by the tags joined with an underscore in the order dev, sniper, smart_trader (for example `dev`, `dev_sniper`, `dev_sniper_smart_trader`). DISJOINT: every wallet falls into exactly one key, so summing across keys yields the token total. Returned only when include_tag_combinations=true.
+    /// One series per exact tag set, keyed by the tags joined with an underscore in the order dev, sniper, smart_trader, kol (for example `dev`, `dev_sniper`, `dev_sniper_smart_trader_kol`). DISJOINT: every wallet falls into exactly one key, so summing across keys yields the token total. Returned only when include_tag_combinations=true.
     #[serde(rename = "tag_combinations", skip_serializing_if = "Option::is_none")]
     pub tag_combinations: Option<std::collections::HashMap<String, Vec<models::TokenWalletTagsTrackerResponseDataGroupsTagsDevInner>>>,
     /// Single series for the token's top 10 holders. An independent dimension that overlaps with the tag blocks. Returned only when top_10_holder=true.

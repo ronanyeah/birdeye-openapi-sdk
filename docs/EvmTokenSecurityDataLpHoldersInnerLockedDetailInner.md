@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**amount** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
+**amount** | Option<**serde_json::Value**> |  | [optional]
 **end_time** | Option<**String**> | ISO-8601 timestamp when this lock tranche unlocks. | [optional]
 **opt_time** | Option<**String**> | ISO-8601 timestamp when the lock operation was recorded. | [optional]
 

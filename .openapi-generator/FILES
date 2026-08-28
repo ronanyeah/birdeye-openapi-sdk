@@ -26,6 +26,8 @@ docs/CreationTrendingApi.md
 docs/DefiHistoryPriceResponse.md
 docs/DefiHistoryPriceResponseData.md
 docs/DefiHistoryPriceResponseDataItemsInner.md
+docs/DefiHistoryPriceUnixResponse.md
+docs/DefiHistoryPriceUnixResponseData.md
 docs/DefiLatestTokenLiquidityResponse.md
 docs/DefiLatestTokenLiquidityResponseData.md
 docs/DefiLatestTokenLiquidityResponseDataItemsInner.md
@@ -104,7 +106,6 @@ docs/DefiTokenNewListingResponse.md
 docs/DefiTokenNewListingResponseData.md
 docs/DefiTokenNewListingResponseDataItemsInner.md
 docs/DefiTokenOverviewCoreChainsData.md
-docs/DefiTokenOverviewCoreChainsDataExtensionsValue.md
 docs/DefiTokenOverviewOtherChainsData.md
 docs/DefiTokenOverviewResponse.md
 docs/DefiTokenOverviewResponseData.md
@@ -128,7 +129,6 @@ docs/DexProtocolApi.md
 docs/ErrorResponse.md
 docs/EvmTokenSecurityData.md
 docs/EvmTokenSecurityDataLpHoldersInner.md
-docs/EvmTokenSecurityDataLpHoldersInnerIsContract.md
 docs/EvmTokenSecurityDataLpHoldersInnerLockedDetailInner.md
 docs/GlobalFeesPaidApi.md
 docs/HolderApi.md
@@ -208,7 +208,6 @@ docs/SmartMoneyApi.md
 docs/SmartMoneyTokenItem.md
 docs/SmartMoneyTokenListResponse.md
 docs/SolanaTokenSecurityData.md
-docs/SolanaTokenSecurityDataCreatorBalance.md
 docs/StatsApi.md
 docs/SupportedNetworksResponse.md
 docs/TokenApi.md
@@ -355,6 +354,8 @@ src/models/common_response_type.rs
 src/models/defi_history_price_response.rs
 src/models/defi_history_price_response_data.rs
 src/models/defi_history_price_response_data_items_inner.rs
+src/models/defi_history_price_unix_response.rs
+src/models/defi_history_price_unix_response_data.rs
 src/models/defi_latest_token_liquidity_response.rs
 src/models/defi_latest_token_liquidity_response_data.rs
 src/models/defi_latest_token_liquidity_response_data_items_inner.rs
@@ -433,7 +434,6 @@ src/models/defi_token_new_listing_response.rs
 src/models/defi_token_new_listing_response_data.rs
 src/models/defi_token_new_listing_response_data_items_inner.rs
 src/models/defi_token_overview_core_chains_data.rs
-src/models/defi_token_overview_core_chains_data_extensions_value.rs
 src/models/defi_token_overview_other_chains_data.rs
 src/models/defi_token_overview_response.rs
 src/models/defi_token_overview_response_data.rs
@@ -456,7 +456,6 @@ src/models/defi_txs_v3_latest_block_response_data.rs
 src/models/error_response.rs
 src/models/evm_token_security_data.rs
 src/models/evm_token_security_data_lp_holders_inner.rs
-src/models/evm_token_security_data_lp_holders_inner_is_contract.rs
 src/models/evm_token_security_data_lp_holders_inner_locked_detail_inner.rs
 src/models/identity_domains_response.rs
 src/models/identity_domains_response_data.rs
@@ -528,7 +527,6 @@ src/models/search_response_data_items_inner_result_inner_one_of_1.rs
 src/models/smart_money_token_item.rs
 src/models/smart_money_token_list_response.rs
 src/models/solana_token_security_data.rs
-src/models/solana_token_security_data_creator_balance.rs
 src/models/supported_networks_response.rs
 src/models/token_first_buyers_response.rs
 src/models/token_first_buyers_response_data.rs

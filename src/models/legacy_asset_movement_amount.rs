@@ -12,15 +12,17 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// LegacyAssetMovementAmount : Raw token amount before decimal scaling.
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct LegacyAssetMovementAmount {
+/// Raw token amount before decimal scaling.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum LegacyAssetMovementAmount {
+    Number(f64),
+    String(String),
 }
 
-impl LegacyAssetMovementAmount {
-    /// Raw token amount before decimal scaling.
-    pub fn new() -> LegacyAssetMovementAmount {
-        LegacyAssetMovementAmount {
-        }
+impl Default for LegacyAssetMovementAmount {
+    fn default() -> Self {
+        Self::Number(Default::default())
     }
 }
 

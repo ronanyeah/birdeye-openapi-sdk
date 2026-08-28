@@ -14,14 +14,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MultipleWalletPnlResponseSchemaDataDataValuePricing {
     /// Current indexed token price in USD.
-    #[serde(rename = "current_price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub current_price: Option<Option<f64>>,
+    #[serde(rename = "current_price", skip_serializing_if = "Option::is_none")]
+    pub current_price: Option<f64>,
     /// Average buy cost per token in USD.
-    #[serde(rename = "avg_buy_cost", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub avg_buy_cost: Option<Option<f64>>,
+    #[serde(rename = "avg_buy_cost", skip_serializing_if = "Option::is_none")]
+    pub avg_buy_cost: Option<f64>,
     /// Average sell price per token in USD.
-    #[serde(rename = "avg_sell_cost", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub avg_sell_cost: Option<Option<f64>>,
+    #[serde(rename = "avg_sell_cost", skip_serializing_if = "Option::is_none")]
+    pub avg_sell_cost: Option<f64>,
 }
 
 impl MultipleWalletPnlResponseSchemaDataDataValuePricing {

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**tag** | Option<**Tag**> | Holder category tag. (enum: bundler, sniper, insider, dev, smart_trader) | [optional]
+**tag** | Option<**Tag**> | Holder category tag. (enum: bundler, sniper, insider, dev, smart_trader, kol) | [optional]
 **holder_count** | Option<**i32**> | Number of wallets with this tag that currently hold the token | [optional]
 **hold_amount** | Option<**String**> | Total token amount held by wallets with this tag | [optional]
 **percent_of_supply** | Option<**f64**> | Percentage of total supply held by wallets with this tag | [optional]

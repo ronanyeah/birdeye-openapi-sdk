@@ -209,7 +209,7 @@ pub enum PostDefiV3LiquidityLatestTokenError {
 
 
 /// Retrieve historical price by unix timestamp.
-pub async fn get_defi_historical_price_unix(configuration: &configuration::Configuration, address: &str, x_chain: Option<&str>, unixtime: Option<i32>, ui_amount_mode: Option<&str>) -> Result<models::CommonResponseType, Error<GetDefiHistoricalPriceUnixError>> {
+pub async fn get_defi_historical_price_unix(configuration: &configuration::Configuration, address: &str, x_chain: Option<&str>, unixtime: Option<i32>, ui_amount_mode: Option<&str>) -> Result<models::DefiHistoryPriceUnixResponse, Error<GetDefiHistoricalPriceUnixError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_address = address;
     let p_header_x_chain = x_chain;
@@ -256,8 +256,8 @@ pub async fn get_defi_historical_price_unix(configuration: &configuration::Confi
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CommonResponseType`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CommonResponseType`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DefiHistoryPriceUnixResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DefiHistoryPriceUnixResponse`")))),
         }
     } else {
         let content = resp.text().await?;

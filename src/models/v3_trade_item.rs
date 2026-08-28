@@ -29,11 +29,11 @@ pub struct V3TradeItem {
     #[serde(rename = "tx_hash", skip_serializing_if = "Option::is_none")]
     pub tx_hash: Option<String>,
     /// Instruction index within the transaction.
-    #[serde(rename = "ins_index", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub ins_index: Option<Option<i32>>,
+    #[serde(rename = "ins_index", skip_serializing_if = "Option::is_none")]
+    pub ins_index: Option<i32>,
     /// Inner instruction index when the trade happened inside a nested call.
-    #[serde(rename = "inner_ins_index", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub inner_ins_index: Option<Option<i32>>,
+    #[serde(rename = "inner_ins_index", skip_serializing_if = "Option::is_none")]
+    pub inner_ins_index: Option<i32>,
     /// Block timestamp in Unix seconds.
     #[serde(rename = "block_unix_time", skip_serializing_if = "Option::is_none")]
     pub block_unix_time: Option<i32>,
@@ -59,26 +59,26 @@ pub struct V3TradeItem {
     #[serde(rename = "side", skip_serializing_if = "Option::is_none")]
     pub side: Option<String>,
     /// Optional human-readable label for the owner wallet.
-    #[serde(rename = "alias", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub alias: Option<Option<String>>,
+    #[serde(rename = "alias", skip_serializing_if = "Option::is_none")]
+    pub alias: Option<String>,
     /// Executed pair price derived from the traded amounts.
-    #[serde(rename = "price_pair", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub price_pair: Option<Option<f64>>,
+    #[serde(rename = "price_pair", skip_serializing_if = "Option::is_none")]
+    pub price_pair: Option<f64>,
     /// Indexed USD price of the base token at the transaction time.
-    #[serde(rename = "base_price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub base_price: Option<Option<f64>>,
+    #[serde(rename = "base_price", skip_serializing_if = "Option::is_none")]
+    pub base_price: Option<f64>,
     /// Indexed USD price of the quote token at the transaction time.
-    #[serde(rename = "quote_price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub quote_price: Option<Option<f64>>,
+    #[serde(rename = "quote_price", skip_serializing_if = "Option::is_none")]
+    pub quote_price: Option<f64>,
     /// Pool or market address associated with the trade.
-    #[serde(rename = "pool_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub pool_id: Option<Option<String>>,
+    #[serde(rename = "pool_id", skip_serializing_if = "Option::is_none")]
+    pub pool_id: Option<String>,
     /// Pool, pair, or contract address associated with the transaction context.
-    #[serde(rename = "address", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub address: Option<Option<String>>,
+    #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
+    pub address: Option<String>,
     /// Program or contract address directly interacted with by the transaction.
-    #[serde(rename = "interacted_program_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub interacted_program_id: Option<Option<String>>,
+    #[serde(rename = "interacted_program_id", skip_serializing_if = "Option::is_none")]
+    pub interacted_program_id: Option<String>,
 }
 
 impl V3TradeItem {

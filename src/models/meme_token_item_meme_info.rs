@@ -39,8 +39,8 @@ pub struct MemeTokenItemMemeInfo {
     #[serde(rename = "platform_id", skip_serializing_if = "Option::is_none")]
     pub platform_id: Option<String>,
     /// Unix timestamp in seconds when the token graduated, if it has graduated.
-    #[serde(rename = "graduated_time", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub graduated_time: Option<Option<i32>>,
+    #[serde(rename = "graduated_time", skip_serializing_if = "Option::is_none")]
+    pub graduated_time: Option<i32>,
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<models::MemeTokenItemMemeInfoUpdatedAt>,
     #[serde(rename = "graduated_at", skip_serializing_if = "Option::is_none")]

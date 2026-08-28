@@ -240,7 +240,7 @@ Name | Type | Description  | Required | Notes
 > models::TokenHolderProfileResponse get_token_v1_holder_profile(token_address, x_chain, interval, ui_amount_mode, include_zero_balance)
 Token - Holder Profile
 
-Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader).
+Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader, kol).
 
 ### Parameters
 

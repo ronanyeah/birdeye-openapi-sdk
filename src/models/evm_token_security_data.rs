@@ -18,102 +18,102 @@ pub struct EvmTokenSecurityData {
     #[serde(rename = "creatorAddress", skip_serializing_if = "Option::is_none")]
     pub creator_address: Option<String>,
     #[serde(rename = "creatorBalance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub creator_balance: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub creator_balance: Option<Option<serde_json::Value>>,
     #[serde(rename = "creatorPercentage", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub creator_percentage: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub creator_percentage: Option<Option<serde_json::Value>>,
     /// Current token owner or privileged owner address, when the token standard exposes one.
-    #[serde(rename = "ownerAddress", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner_address: Option<Option<String>>,
+    #[serde(rename = "ownerAddress", skip_serializing_if = "Option::is_none")]
+    pub owner_address: Option<String>,
     #[serde(rename = "ownerBalance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner_balance: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub owner_balance: Option<Option<serde_json::Value>>,
     #[serde(rename = "ownerPercentage", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner_percentage: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub owner_percentage: Option<Option<serde_json::Value>>,
     #[serde(rename = "totalSupply", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub total_supply: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub total_supply: Option<Option<serde_json::Value>>,
     /// Flag indicating whether anti-whale restrictions can still be modified.
-    #[serde(rename = "antiWhaleModifiable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub anti_whale_modifiable: Option<Option<String>>,
+    #[serde(rename = "antiWhaleModifiable", skip_serializing_if = "Option::is_none")]
+    pub anti_whale_modifiable: Option<String>,
     /// Configured buy tax, usually expressed as a stringified numeric value.
-    #[serde(rename = "buyTax", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub buy_tax: Option<Option<String>>,
+    #[serde(rename = "buyTax", skip_serializing_if = "Option::is_none")]
+    pub buy_tax: Option<String>,
     /// Flag indicating whether ownership can be reclaimed after renouncing or transferring it.
-    #[serde(rename = "canTakeBackOwnership", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub can_take_back_ownership: Option<Option<String>>,
+    #[serde(rename = "canTakeBackOwnership", skip_serializing_if = "Option::is_none")]
+    pub can_take_back_ownership: Option<String>,
     /// Flag indicating whether buys are blocked under current contract rules.
-    #[serde(rename = "cannotBuy", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub cannot_buy: Option<Option<String>>,
+    #[serde(rename = "cannotBuy", skip_serializing_if = "Option::is_none")]
+    pub cannot_buy: Option<String>,
     /// Flag indicating whether users may be prevented from fully selling their holdings.
-    #[serde(rename = "cannotSellAll", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub cannot_sell_all: Option<Option<String>>,
+    #[serde(rename = "cannotSellAll", skip_serializing_if = "Option::is_none")]
+    pub cannot_sell_all: Option<String>,
     /// Flag for whether the contract performs external calls that may affect trading behavior or risk.
-    #[serde(rename = "externalCall", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub external_call: Option<Option<String>>,
+    #[serde(rename = "externalCall", skip_serializing_if = "Option::is_none")]
+    pub external_call: Option<String>,
     /// Flag for whether hidden ownership or hidden privileged control is detected.
-    #[serde(rename = "hiddenOwner", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub hidden_owner: Option<Option<String>>,
+    #[serde(rename = "hiddenOwner", skip_serializing_if = "Option::is_none")]
+    pub hidden_owner: Option<String>,
     /// Number of holder addresses tracked for the token.
-    #[serde(rename = "holderCount", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub holder_count: Option<Option<String>>,
+    #[serde(rename = "holderCount", skip_serializing_if = "Option::is_none")]
+    pub holder_count: Option<String>,
     /// Count of honeypot tokens previously linked to the same creator, when available.
-    #[serde(rename = "honeypotWithSameCreator", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub honeypot_with_same_creator: Option<Option<String>>,
+    #[serde(rename = "honeypotWithSameCreator", skip_serializing_if = "Option::is_none")]
+    pub honeypot_with_same_creator: Option<String>,
     /// Flag indicating anti-whale limits such as max wallet or max transaction rules.
-    #[serde(rename = "isAntiWhale", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_anti_whale: Option<Option<String>>,
+    #[serde(rename = "isAntiWhale", skip_serializing_if = "Option::is_none")]
+    pub is_anti_whale: Option<String>,
     /// Flag indicating blacklist logic exists or is currently active.
-    #[serde(rename = "isBlacklisted", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_blacklisted: Option<Option<String>>,
+    #[serde(rename = "isBlacklisted", skip_serializing_if = "Option::is_none")]
+    pub is_blacklisted: Option<String>,
     /// Flag indicating honeypot behavior was detected.
-    #[serde(rename = "isHoneypot", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_honeypot: Option<Option<String>>,
+    #[serde(rename = "isHoneypot", skip_serializing_if = "Option::is_none")]
+    pub is_honeypot: Option<String>,
     /// Flag indicating whether the token is currently trading on a decentralized exchange.
-    #[serde(rename = "isInDex", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_in_dex: Option<Option<String>>,
+    #[serde(rename = "isInDex", skip_serializing_if = "Option::is_none")]
+    pub is_in_dex: Option<String>,
     /// Flag indicating the token supply can still be minted.
-    #[serde(rename = "isMintable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_mintable: Option<Option<String>>,
+    #[serde(rename = "isMintable", skip_serializing_if = "Option::is_none")]
+    pub is_mintable: Option<String>,
     /// Flag indicating verified or open-source contract code is available.
-    #[serde(rename = "isOpenSource", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_open_source: Option<Option<String>>,
+    #[serde(rename = "isOpenSource", skip_serializing_if = "Option::is_none")]
+    pub is_open_source: Option<String>,
     /// Flag indicating the token contract uses a proxy pattern.
-    #[serde(rename = "isProxy", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_proxy: Option<Option<String>>,
+    #[serde(rename = "isProxy", skip_serializing_if = "Option::is_none")]
+    pub is_proxy: Option<String>,
     /// Flag indicating whitelist logic exists or can control who is allowed to trade.
-    #[serde(rename = "isWhitelisted", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_whitelisted: Option<Option<String>>,
+    #[serde(rename = "isWhitelisted", skip_serializing_if = "Option::is_none")]
+    pub is_whitelisted: Option<String>,
     /// Number of tracked LP holder addresses for the token's main liquidity pools.
-    #[serde(rename = "lpHolderCount", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub lp_holder_count: Option<Option<String>>,
+    #[serde(rename = "lpHolderCount", skip_serializing_if = "Option::is_none")]
+    pub lp_holder_count: Option<String>,
     /// Liquidity-provider holders and locker contracts associated with the token's LP supply.
     #[serde(rename = "lpHolders", skip_serializing_if = "Option::is_none")]
     pub lp_holders: Option<Vec<models::EvmTokenSecurityDataLpHoldersInner>>,
     /// Total LP token supply tracked for the token's primary liquidity pools.
-    #[serde(rename = "lpTotalSupply", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub lp_total_supply: Option<Option<String>>,
+    #[serde(rename = "lpTotalSupply", skip_serializing_if = "Option::is_none")]
+    pub lp_total_supply: Option<String>,
     /// Owner balance delta or owner-controlled balance metric from the security provider.
-    #[serde(rename = "ownerChangeBalance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner_change_balance: Option<Option<String>>,
+    #[serde(rename = "ownerChangeBalance", skip_serializing_if = "Option::is_none")]
+    pub owner_change_balance: Option<String>,
     /// Flag indicating per-wallet slippage rules can still be changed.
-    #[serde(rename = "personalSlippageModifiable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub personal_slippage_modifiable: Option<Option<String>>,
+    #[serde(rename = "personalSlippageModifiable", skip_serializing_if = "Option::is_none")]
+    pub personal_slippage_modifiable: Option<String>,
     /// Configured sell tax, usually expressed as a stringified numeric value.
-    #[serde(rename = "sellTax", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub sell_tax: Option<Option<String>>,
+    #[serde(rename = "sellTax", skip_serializing_if = "Option::is_none")]
+    pub sell_tax: Option<String>,
     /// Flag indicating trading slippage constraints can still be modified.
-    #[serde(rename = "slippageModifiable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub slippage_modifiable: Option<Option<String>>,
+    #[serde(rename = "slippageModifiable", skip_serializing_if = "Option::is_none")]
+    pub slippage_modifiable: Option<String>,
     /// Token name reported by the security provider.
-    #[serde(rename = "tokenName", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub token_name: Option<Option<String>>,
+    #[serde(rename = "tokenName", skip_serializing_if = "Option::is_none")]
+    pub token_name: Option<String>,
     /// Token symbol reported by the security provider.
-    #[serde(rename = "tokenSymbol", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub token_symbol: Option<Option<String>>,
+    #[serde(rename = "tokenSymbol", skip_serializing_if = "Option::is_none")]
+    pub token_symbol: Option<String>,
     /// Flag indicating whether cooldown rules exist between trades.
-    #[serde(rename = "tradingCooldown", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub trading_cooldown: Option<Option<String>>,
+    #[serde(rename = "tradingCooldown", skip_serializing_if = "Option::is_none")]
+    pub trading_cooldown: Option<String>,
     /// Flag indicating token transfers can be paused by a privileged role.
-    #[serde(rename = "transferPausable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub transfer_pausable: Option<Option<String>>,
+    #[serde(rename = "transferPausable", skip_serializing_if = "Option::is_none")]
+    pub transfer_pausable: Option<String>,
 }
 
 impl EvmTokenSecurityData {

@@ -4089,7 +4089,14 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["bundler", "sniper", "insider", "dev", "smart_trader"]
+                "enum": [
+                  "bundler",
+                  "sniper",
+                  "insider",
+                  "dev",
+                  "smart_trader",
+                  "kol"
+                ]
               },
               "default": ["bundler"],
               "example": ["bundler", "sniper"]
@@ -4175,7 +4182,7 @@
         },
         "tags": ["Holder"],
         "summary": "Token - Holder Profile",
-        "description": "Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader).",
+        "description": "Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader, kol).",
         "parameters": [
           {
             "$ref": "#/components/parameters/xSolanaChainParam"
@@ -4326,9 +4333,9 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["dev", "sniper", "smart_trader"]
+                "enum": ["dev", "sniper", "smart_trader", "kol"]
               },
-              "example": ["dev", "sniper", "smart_trader"]
+              "example": ["dev", "sniper", "smart_trader", "kol"]
             }
           },
           {
@@ -4494,9 +4501,9 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["dev", "sniper", "smart_trader"]
+                "enum": ["dev", "sniper", "smart_trader", "kol"]
               },
-              "example": ["dev", "sniper", "smart_trader"]
+              "example": ["dev", "sniper", "smart_trader", "kol"]
             }
           },
           {
@@ -6187,12 +6194,14 @@
                 "description": "Whether the mint account is initialized."
               },
               "mint_authority": {
-                "type": ["string", "null"],
-                "description": "Current mint authority, if minting is still allowed."
+                "description": "Current mint authority, if minting is still allowed.",
+                "type": "string",
+                "nullable": true
               },
               "freeze_authority": {
-                "type": ["string", "null"],
-                "description": "Current freeze authority, if freezing is supported."
+                "description": "Current freeze authority, if freezing is supported.",
+                "type": "string",
+                "nullable": true
               },
               "is_nft": {
                 "type": "boolean",
@@ -6203,8 +6212,9 @@
                 "description": "Metaplex metadata account discriminator or key type."
               },
               "update_authority": {
-                "type": ["string", "null"],
-                "description": "Metaplex update authority that can change metadata."
+                "description": "Metaplex update authority that can change metadata.",
+                "type": "string",
+                "nullable": true
               },
               "name": {
                 "type": "string",
@@ -6252,8 +6262,9 @@
                 "description": "Whether the metadata can still be modified."
               },
               "edition_nonce": {
-                "type": ["integer", "null"],
-                "description": "Edition nonce when the mint is part of a Metaplex master-edition flow."
+                "description": "Edition nonce when the mint is part of a Metaplex master-edition flow.",
+                "type": "integer",
+                "nullable": true
               },
               "token_standard": {
                 "type": "string",
@@ -6381,6 +6392,47 @@
                 "type": "object",
                 "description": "Execution status object returned by the Solana runtime when available.",
                 "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "DefiHistoryPriceUnixResponse": {
+        "type": "object",
+        "required": ["success", "data"],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the request completed successfully."
+          },
+          "data": {
+            "type": "object",
+            "required": ["value", "updateUnixTime", "priceChange24h"],
+            "description": "Historical token price resolved near the requested unix timestamp.",
+            "properties": {
+              "value": {
+                "type": "number",
+                "description": "Historical token price in the requested quote currency."
+              },
+              "updateUnixTime": {
+                "type": "integer",
+                "description": "Unix timestamp in seconds of the matched historical price record."
+              },
+              "priceChange24h": {
+                "type": "number",
+                "description": "24-hour percentage price change relative to the matched historical price point."
+              },
+              "isScaledUiToken": {
+                "type": "boolean",
+                "description": "True when the token uses Solana Token-2022 scaled UI amounts."
+              },
+              "scaledValue": {
+                "type": "number",
+                "description": "Historical price adjusted by the scaled UI multiplier. Present for scaled UI tokens."
+              },
+              "multiplier": {
+                "type": "number",
+                "description": "Scaled UI multiplier applied to raw token values for Token-2022 assets."
               }
             }
           }
@@ -6549,32 +6601,23 @@
                 "description": "Base/quote candle list ordered by timestamp.",
                 "items": {
                   "type": "object",
-                  "required": [
-                    "o",
-                    "h",
-                    "l",
-                    "c",
-                    "v",
-                    "address",
-                    "type",
-                    "unixTime"
-                  ],
+                  "required": ["o", "h", "l", "c", "unixTime"],
                   "properties": {
                     "o": {
                       "type": "number",
-                      "description": "Open exchange rate at the start of the candle."
+                      "description": "Open price at the start of the candle."
                     },
                     "h": {
                       "type": "number",
-                      "description": "Highest exchange rate during the candle."
+                      "description": "Highest traded price during the candle."
                     },
                     "l": {
                       "type": "number",
-                      "description": "Lowest exchange rate during the candle."
+                      "description": "Lowest traded price during the candle."
                     },
                     "c": {
                       "type": "number",
-                      "description": "Close exchange rate at the end of the candle."
+                      "description": "Close price at the end of the candle."
                     },
                     "vBase": {
                       "type": "number",
@@ -6584,25 +6627,33 @@
                       "type": "number",
                       "description": "Traded quote-token volume during the candle."
                     },
+                    "address": {
+                      "type": "string",
+                      "description": "Market or pair address the candle belongs to when available."
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "Candle interval such as `1m`, `1H`, or `1D`."
+                    },
                     "unixTime": {
                       "type": "integer",
                       "description": "Unix timestamp in seconds for the candle open time."
                     },
                     "scaledO": {
                       "type": "number",
-                      "description": "Open exchange rate adjusted by scaled UI rules when applicable."
+                      "description": "Open price adjusted by scaled UI rules when applicable."
                     },
                     "scaledH": {
                       "type": "number",
-                      "description": "High exchange rate adjusted by scaled UI rules when applicable."
+                      "description": "High price adjusted by scaled UI rules when applicable."
                     },
                     "scaledL": {
                       "type": "number",
-                      "description": "Low exchange rate adjusted by scaled UI rules when applicable."
+                      "description": "Low price adjusted by scaled UI rules when applicable."
                     },
                     "scaledC": {
                       "type": "number",
-                      "description": "Close exchange rate adjusted by scaled UI rules when applicable."
+                      "description": "Close price adjusted by scaled UI rules when applicable."
                     },
                     "scaledVBase": {
                       "type": "number",
@@ -6644,8 +6695,7 @@
                     "v",
                     "address",
                     "type",
-                    "unixTime",
-                    "currency"
+                    "unixTime"
                   ],
                   "properties": {
                     "o": {
@@ -6946,9 +6996,7 @@
             "type": "object",
             "nullable": true,
             "description": "Optional token metadata links and external identifiers.",
-            "additionalProperties": {
-              "type": ["string", "number", "boolean", "null"]
-            }
+            "additionalProperties": {}
           },
           "logoURI": {
             "type": "string",
@@ -8386,9 +8434,7 @@
             "type": "object",
             "nullable": true,
             "description": "Optional token metadata links and external identifiers.",
-            "additionalProperties": {
-              "type": ["string", "number", "boolean", "null"]
-            }
+            "additionalProperties": {}
           },
           "logoURI": {
             "type": "string",
@@ -8458,104 +8504,119 @@
             "description": "Wallet or contract address identified as the token creator or deployer."
           },
           "creatorBalance": {
-            "type": ["number", "string", "null"],
             "description": "Current token balance held by the creator address."
           },
           "creatorPercentage": {
-            "type": ["number", "string", "null"],
             "description": "Share of total supply held by creatorAddress. Multiply by 100 if you need percent display."
           },
           "ownerAddress": {
-            "type": ["string", "null"],
-            "description": "Current token owner or privileged owner address, when the token standard exposes one."
+            "description": "Current token owner or privileged owner address, when the token standard exposes one.",
+            "type": "string",
+            "nullable": true
           },
           "ownerBalance": {
-            "type": ["number", "string", "null"],
             "description": "Current token balance held by ownerAddress."
           },
           "ownerPercentage": {
-            "type": ["number", "string", "null"],
             "description": "Share of total supply held by ownerAddress. Multiply by 100 if you need percent display."
           },
           "totalSupply": {
-            "type": ["number", "string", "null"],
             "description": "Current total token supply."
           },
           "creatorOwnerAddress": {
-            "type": ["string", "null"],
-            "description": "Owner of the creator wallet when that relationship is known."
+            "description": "Owner of the creator wallet when that relationship is known.",
+            "type": "string",
+            "nullable": true
           },
           "ownerOfOwnerAddress": {
-            "type": ["string", "null"],
-            "description": "Owner of ownerAddress when Birdeye can resolve a higher-level owner."
+            "description": "Owner of ownerAddress when Birdeye can resolve a higher-level owner.",
+            "type": "string",
+            "nullable": true
           },
           "creationTx": {
-            "type": ["string", "null"],
-            "description": "Transaction signature that created the token or mint account."
+            "description": "Transaction signature that created the token or mint account.",
+            "type": "string",
+            "nullable": true
           },
           "creationTime": {
-            "type": ["integer", "null"],
-            "description": "Unix timestamp in seconds when the token was created."
+            "description": "Unix timestamp in seconds when the token was created.",
+            "type": "integer",
+            "nullable": true
           },
           "creationSlot": {
-            "type": ["integer", "null"],
-            "description": "Solana slot when the token was created."
+            "description": "Solana slot when the token was created.",
+            "type": "integer",
+            "nullable": true
           },
           "mintTx": {
-            "type": ["string", "null"],
-            "description": "Transaction signature for the mint or initial issuance event."
+            "description": "Transaction signature for the mint or initial issuance event.",
+            "type": "string",
+            "nullable": true
           },
           "mintTime": {
-            "type": ["integer", "null"],
-            "description": "Unix timestamp in seconds of the mint or issuance event."
+            "description": "Unix timestamp in seconds of the mint or issuance event.",
+            "type": "integer",
+            "nullable": true
           },
           "mintSlot": {
-            "type": ["integer", "null"],
-            "description": "Solana slot of the mint or issuance event."
+            "description": "Solana slot of the mint or issuance event.",
+            "type": "integer",
+            "nullable": true
           },
           "metaplexUpdateAuthority": {
-            "type": ["string", "null"],
-            "description": "Metaplex update authority that can modify on-chain token metadata."
+            "description": "Metaplex update authority that can modify on-chain token metadata.",
+            "type": "string",
+            "nullable": true
           },
           "metaplexOwnerUpdateAuthority": {
-            "type": ["string", "null"],
-            "description": "Owner of the Metaplex update authority, when resolvable."
+            "description": "Owner of the Metaplex update authority, when resolvable.",
+            "type": "string",
+            "nullable": true
           },
           "metaplexUpdateAuthorityBalance": {
-            "type": ["number", "null"],
-            "description": "Current token balance held by the Metaplex update authority."
+            "description": "Current token balance held by the Metaplex update authority.",
+            "type": "number",
+            "nullable": true
           },
           "metaplexUpdateAuthorityPercent": {
-            "type": ["number", "null"],
-            "description": "Share of total supply held by the Metaplex update authority. Multiply by 100 if you need percent display."
+            "description": "Share of total supply held by the Metaplex update authority. Multiply by 100 if you need percent display.",
+            "type": "number",
+            "nullable": true
           },
           "mutableMetadata": {
-            "type": ["boolean", "null"],
-            "description": "Whether token metadata is still mutable."
+            "description": "Whether token metadata is still mutable.",
+            "type": "boolean",
+            "nullable": true
           },
           "top10HolderBalance": {
-            "type": ["number", "null"],
-            "description": "Combined token balance held by the top 10 holder accounts."
+            "description": "Combined token balance held by the top 10 holder accounts.",
+            "type": "number",
+            "nullable": true
           },
           "top10HolderPercent": {
-            "type": ["number", "null"],
-            "description": "Combined share of total supply held by the top 10 holder accounts."
+            "description": "Combined share of total supply held by the top 10 holder accounts.",
+            "type": "number",
+            "nullable": true
           },
           "top10UserBalance": {
-            "type": ["number", "null"],
-            "description": "Combined token balance held by the top 10 unique users after deduplicating related holder accounts."
+            "description": "Combined token balance held by the top 10 unique users after deduplicating related holder accounts.",
+            "type": "number",
+            "nullable": true
           },
           "top10UserPercent": {
-            "type": ["number", "null"],
-            "description": "Combined share of total supply held by the top 10 unique users."
+            "description": "Combined share of total supply held by the top 10 unique users.",
+            "type": "number",
+            "nullable": true
           },
           "isTrueToken": {
-            "type": ["boolean", "null"],
-            "description": "Birdeye trust heuristic for whether the token is recognized as the intended or canonical asset."
+            "description": "Birdeye trust heuristic for whether the token is recognized as the intended or canonical asset.",
+            "type": "boolean",
+            "nullable": true
           },
           "fakeToken": {
-            "type": ["boolean", "null"],
-            "description": "Birdeye heuristic flag for likely imitation or spoofed tokens."
+            "description": "Birdeye heuristic flag for likely imitation or spoofed tokens.",
+            "type": "boolean",
+            "nullable": true
           },
           "preMarketHolder": {
             "type": "array",
@@ -8566,38 +8627,46 @@
             }
           },
           "lockInfo": {
-            "type": ["object", "null"],
             "description": "Lock metadata for the token or related pool when supported.",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
           },
           "freezeable": {
-            "type": ["boolean", "null"],
-            "description": "Whether the token can be frozen by a privileged authority."
+            "description": "Whether the token can be frozen by a privileged authority.",
+            "type": "boolean",
+            "nullable": true
           },
           "freezeAuthority": {
-            "type": ["string", "null"],
-            "description": "Authority address that can freeze token accounts on supported token standards."
+            "description": "Authority address that can freeze token accounts on supported token standards.",
+            "type": "string",
+            "nullable": true
           },
           "transferFeeEnable": {
-            "type": ["boolean", "null"],
-            "description": "Whether transfer fees are enabled for the token."
+            "description": "Whether transfer fees are enabled for the token.",
+            "type": "boolean",
+            "nullable": true
           },
           "transferFeeData": {
-            "type": ["object", "null"],
             "description": "Transfer fee configuration object for supported token standards.",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
           },
           "isToken2022": {
-            "type": ["boolean", "null"],
-            "description": "Whether this asset uses the Token-2022 program."
+            "description": "Whether this asset uses the Token-2022 program.",
+            "type": "boolean",
+            "nullable": true
           },
           "nonTransferable": {
-            "type": ["boolean", "null"],
-            "description": "Whether the token is configured as non-transferable."
+            "description": "Whether the token is configured as non-transferable.",
+            "type": "boolean",
+            "nullable": true
           },
           "jupStrictList": {
-            "type": ["boolean", "null"],
-            "description": "Whether the token appears on Jupiter's strict list."
+            "description": "Whether the token appears on Jupiter's strict list.",
+            "type": "boolean",
+            "nullable": true
           }
         }
       },
@@ -8611,100 +8680,114 @@
             "description": "Wallet or contract address identified as the token creator or deployer."
           },
           "creatorBalance": {
-            "type": ["number", "string", "null"],
             "description": "Current token balance held by the creator address."
           },
           "creatorPercentage": {
-            "type": ["number", "string", "null"],
             "description": "Share of total supply held by creatorAddress. Multiply by 100 if you need percent display."
           },
           "ownerAddress": {
-            "type": ["string", "null"],
-            "description": "Current token owner or privileged owner address, when the token standard exposes one."
+            "description": "Current token owner or privileged owner address, when the token standard exposes one.",
+            "type": "string",
+            "nullable": true
           },
           "ownerBalance": {
-            "type": ["number", "string", "null"],
             "description": "Current token balance held by ownerAddress."
           },
           "ownerPercentage": {
-            "type": ["number", "string", "null"],
             "description": "Share of total supply held by ownerAddress. Multiply by 100 if you need percent display."
           },
           "totalSupply": {
-            "type": ["number", "string", "null"],
             "description": "Current total token supply."
           },
           "antiWhaleModifiable": {
-            "type": ["string", "null"],
-            "description": "Flag indicating whether anti-whale restrictions can still be modified."
+            "description": "Flag indicating whether anti-whale restrictions can still be modified.",
+            "type": "string",
+            "nullable": true
           },
           "buyTax": {
-            "type": ["string", "null"],
-            "description": "Configured buy tax, usually expressed as a stringified numeric value."
+            "description": "Configured buy tax, usually expressed as a stringified numeric value.",
+            "type": "string",
+            "nullable": true
           },
           "canTakeBackOwnership": {
-            "type": ["string", "null"],
-            "description": "Flag indicating whether ownership can be reclaimed after renouncing or transferring it."
+            "description": "Flag indicating whether ownership can be reclaimed after renouncing or transferring it.",
+            "type": "string",
+            "nullable": true
           },
           "cannotBuy": {
-            "type": ["string", "null"],
-            "description": "Flag indicating whether buys are blocked under current contract rules."
+            "description": "Flag indicating whether buys are blocked under current contract rules.",
+            "type": "string",
+            "nullable": true
           },
           "cannotSellAll": {
-            "type": ["string", "null"],
-            "description": "Flag indicating whether users may be prevented from fully selling their holdings."
+            "description": "Flag indicating whether users may be prevented from fully selling their holdings.",
+            "type": "string",
+            "nullable": true
           },
           "externalCall": {
-            "type": ["string", "null"],
-            "description": "Flag for whether the contract performs external calls that may affect trading behavior or risk."
+            "description": "Flag for whether the contract performs external calls that may affect trading behavior or risk.",
+            "type": "string",
+            "nullable": true
           },
           "hiddenOwner": {
-            "type": ["string", "null"],
-            "description": "Flag for whether hidden ownership or hidden privileged control is detected."
+            "description": "Flag for whether hidden ownership or hidden privileged control is detected.",
+            "type": "string",
+            "nullable": true
           },
           "holderCount": {
-            "type": ["string", "null"],
-            "description": "Number of holder addresses tracked for the token."
+            "description": "Number of holder addresses tracked for the token.",
+            "type": "string",
+            "nullable": true
           },
           "honeypotWithSameCreator": {
-            "type": ["string", "null"],
-            "description": "Count of honeypot tokens previously linked to the same creator, when available."
+            "description": "Count of honeypot tokens previously linked to the same creator, when available.",
+            "type": "string",
+            "nullable": true
           },
           "isAntiWhale": {
-            "type": ["string", "null"],
-            "description": "Flag indicating anti-whale limits such as max wallet or max transaction rules."
+            "description": "Flag indicating anti-whale limits such as max wallet or max transaction rules.",
+            "type": "string",
+            "nullable": true
           },
           "isBlacklisted": {
-            "type": ["string", "null"],
-            "description": "Flag indicating blacklist logic exists or is currently active."
+            "description": "Flag indicating blacklist logic exists or is currently active.",
+            "type": "string",
+            "nullable": true
           },
           "isHoneypot": {
-            "type": ["string", "null"],
-            "description": "Flag indicating honeypot behavior was detected."
+            "description": "Flag indicating honeypot behavior was detected.",
+            "type": "string",
+            "nullable": true
           },
           "isInDex": {
-            "type": ["string", "null"],
-            "description": "Flag indicating whether the token is currently trading on a decentralized exchange."
+            "description": "Flag indicating whether the token is currently trading on a decentralized exchange.",
+            "type": "string",
+            "nullable": true
           },
           "isMintable": {
-            "type": ["string", "null"],
-            "description": "Flag indicating the token supply can still be minted."
+            "description": "Flag indicating the token supply can still be minted.",
+            "type": "string",
+            "nullable": true
           },
           "isOpenSource": {
-            "type": ["string", "null"],
-            "description": "Flag indicating verified or open-source contract code is available."
+            "description": "Flag indicating verified or open-source contract code is available.",
+            "type": "string",
+            "nullable": true
           },
           "isProxy": {
-            "type": ["string", "null"],
-            "description": "Flag indicating the token contract uses a proxy pattern."
+            "description": "Flag indicating the token contract uses a proxy pattern.",
+            "type": "string",
+            "nullable": true
           },
           "isWhitelisted": {
-            "type": ["string", "null"],
-            "description": "Flag indicating whitelist logic exists or can control who is allowed to trade."
+            "description": "Flag indicating whitelist logic exists or can control who is allowed to trade.",
+            "type": "string",
+            "nullable": true
           },
           "lpHolderCount": {
-            "type": ["string", "null"],
-            "description": "Number of tracked LP holder addresses for the token's main liquidity pools."
+            "description": "Number of tracked LP holder addresses for the token's main liquidity pools.",
+            "type": "string",
+            "nullable": true
           },
           "lpHolders": {
             "type": "array",
@@ -8718,97 +8801,105 @@
                   "description": "LP holder or locker address."
                 },
                 "tag": {
-                  "type": ["string", "null"],
-                  "description": "Human-readable label for the LP holder, such as a locker provider name."
+                  "description": "Human-readable label for the LP holder, such as a locker provider name.",
+                  "type": "string",
+                  "nullable": true
                 },
                 "value": {
-                  "type": ["number", "string", "null"],
                   "description": "Auxiliary valuation field when available from the underlying security provider."
                 },
                 "is_contract": {
-                  "type": ["integer", "boolean", "null"],
                   "description": "Whether the LP holder address is a contract."
                 },
                 "balance": {
-                  "type": ["number", "string", "null"],
                   "description": "LP token balance held by this address."
                 },
                 "percent": {
-                  "type": ["number", "string", "null"],
                   "description": "Share of LP total supply held by this address."
                 },
                 "NFT_list": {
-                  "type": ["array", "null"],
                   "description": "Associated NFT positions when the locker or LP position is NFT-based.",
                   "items": {
                     "type": "object",
                     "additionalProperties": true
-                  }
+                  },
+                  "type": "array",
+                  "nullable": true
                 },
                 "is_locked": {
-                  "type": ["integer", "boolean", "null"],
                   "description": "Whether the LP position is currently locked or burned."
                 },
                 "locked_detail": {
-                  "type": ["array", "null"],
                   "description": "Detailed lock tranches for this LP holder when available.",
                   "items": {
                     "type": "object",
                     "additionalProperties": true,
                     "properties": {
                       "amount": {
-                        "type": ["number", "string", "null"],
                         "description": "Amount of LP tokens covered by this lock tranche."
                       },
                       "end_time": {
-                        "type": ["string", "null"],
-                        "description": "ISO-8601 timestamp when this lock tranche unlocks."
+                        "description": "ISO-8601 timestamp when this lock tranche unlocks.",
+                        "type": "string",
+                        "nullable": true
                       },
                       "opt_time": {
-                        "type": ["string", "null"],
-                        "description": "ISO-8601 timestamp when the lock operation was recorded."
+                        "description": "ISO-8601 timestamp when the lock operation was recorded.",
+                        "type": "string",
+                        "nullable": true
                       }
                     }
-                  }
+                  },
+                  "type": "array",
+                  "nullable": true
                 }
               }
             }
           },
           "lpTotalSupply": {
-            "type": ["string", "null"],
-            "description": "Total LP token supply tracked for the token's primary liquidity pools."
+            "description": "Total LP token supply tracked for the token's primary liquidity pools.",
+            "type": "string",
+            "nullable": true
           },
           "ownerChangeBalance": {
-            "type": ["string", "null"],
-            "description": "Owner balance delta or owner-controlled balance metric from the security provider."
+            "description": "Owner balance delta or owner-controlled balance metric from the security provider.",
+            "type": "string",
+            "nullable": true
           },
           "personalSlippageModifiable": {
-            "type": ["string", "null"],
-            "description": "Flag indicating per-wallet slippage rules can still be changed."
+            "description": "Flag indicating per-wallet slippage rules can still be changed.",
+            "type": "string",
+            "nullable": true
           },
           "sellTax": {
-            "type": ["string", "null"],
-            "description": "Configured sell tax, usually expressed as a stringified numeric value."
+            "description": "Configured sell tax, usually expressed as a stringified numeric value.",
+            "type": "string",
+            "nullable": true
           },
           "slippageModifiable": {
-            "type": ["string", "null"],
-            "description": "Flag indicating trading slippage constraints can still be modified."
+            "description": "Flag indicating trading slippage constraints can still be modified.",
+            "type": "string",
+            "nullable": true
           },
           "tokenName": {
-            "type": ["string", "null"],
-            "description": "Token name reported by the security provider."
+            "description": "Token name reported by the security provider.",
+            "type": "string",
+            "nullable": true
           },
           "tokenSymbol": {
-            "type": ["string", "null"],
-            "description": "Token symbol reported by the security provider."
+            "description": "Token symbol reported by the security provider.",
+            "type": "string",
+            "nullable": true
           },
           "tradingCooldown": {
-            "type": ["string", "null"],
-            "description": "Flag indicating whether cooldown rules exist between trades."
+            "description": "Flag indicating whether cooldown rules exist between trades.",
+            "type": "string",
+            "nullable": true
           },
           "transferPausable": {
-            "type": ["string", "null"],
-            "description": "Flag indicating token transfers can be paused by a privileged role."
+            "description": "Flag indicating token transfers can be paused by a privileged role.",
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -8990,33 +9081,50 @@
             "description": "Mint or token contract address on some EVM responses."
           },
           "amount": {
-            "type": ["number", "string"],
-            "description": "Raw token amount before decimal scaling."
+            "description": "Raw token amount before decimal scaling.",
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "uiAmount": {
             "type": "number",
             "description": "Human-readable token amount after decimals are applied."
           },
           "price": {
-            "type": ["number", "null"],
-            "description": "Indexed USD price for this token at the exact transaction time when available."
+            "description": "Indexed USD price for this token at the exact transaction time when available.",
+            "type": "number",
+            "nullable": true
           },
           "nearestPrice": {
-            "type": ["number", "null"],
-            "description": "Closest indexed USD price near the transaction time when the exact trade-time price is unavailable."
+            "description": "Closest indexed USD price near the transaction time when the exact trade-time price is unavailable.",
+            "type": "number",
+            "nullable": true
           },
           "changeAmount": {
-            "type": ["number", "string"],
-            "description": "Signed raw balance change for this leg in the wallet or swap flow."
+            "description": "Signed raw balance change for this leg in the wallet or swap flow.",
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "uiChangeAmount": {
             "type": "number",
             "description": "Signed human-readable balance change for this leg."
           },
           "feeInfo": {
-            "type": ["object", "null"],
             "description": "Optional fee metadata for this leg.",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "type": "object",
+            "nullable": true
           },
           "type": {
             "type": "string",
@@ -9035,8 +9143,9 @@
             "description": "Whether this token uses Solana Token-2022 scaled UI amounts."
           },
           "multiplier": {
-            "type": ["number", "null"],
-            "description": "Scaled UI multiplier for Token-2022 assets when available."
+            "description": "Scaled UI multiplier for Token-2022 assets when available.",
+            "type": "number",
+            "nullable": true
           }
         }
       },
@@ -9121,12 +9230,14 @@
             "$ref": "#/components/schemas/LegacyAssetMovement"
           },
           "basePrice": {
-            "type": ["number", "null"],
-            "description": "Indexed USD price of the base token at the transaction time."
+            "description": "Indexed USD price of the base token at the transaction time.",
+            "type": "number",
+            "nullable": true
           },
           "quotePrice": {
-            "type": ["number", "null"],
-            "description": "Indexed USD price of the quote token at the transaction time."
+            "description": "Indexed USD price of the quote token at the transaction time.",
+            "type": "number",
+            "nullable": true
           },
           "txHash": {
             "type": "string",
@@ -9153,20 +9264,24 @@
             "description": "Trade side relative to the requested token, such as `buy` or `sell`."
           },
           "alias": {
-            "type": ["string", "null"],
-            "description": "Optional label for the owner wallet when available."
+            "description": "Optional label for the owner wallet when available.",
+            "type": "string",
+            "nullable": true
           },
           "pricePair": {
-            "type": ["number", "null"],
-            "description": "Executed pair price derived from the traded base and quote amounts."
+            "description": "Executed pair price derived from the traded base and quote amounts.",
+            "type": "number",
+            "nullable": true
           },
           "tokenPrice": {
-            "type": ["number", "null"],
-            "description": "Indexed USD price of the requested token at the transaction time."
+            "description": "Indexed USD price of the requested token at the transaction time.",
+            "type": "number",
+            "nullable": true
           },
           "poolId": {
-            "type": ["string", "null"],
-            "description": "Pool or market address associated with the trade."
+            "description": "Pool or market address associated with the trade.",
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -9425,10 +9540,12 @@
         "required": ["success", "data"],
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the request completed successfully."
           },
           "data": {
             "type": "object",
+            "description": "Historical liquidity snapshots for the requested token.",
             "required": [
               "items",
               "direction",
@@ -9440,6 +9557,7 @@
             "properties": {
               "items": {
                 "type": "array",
+                "description": "Historical liquidity points ordered by timestamp.",
                 "items": {
                   "type": "object",
                   "required": [
@@ -9451,19 +9569,24 @@
                   ],
                   "properties": {
                     "unix_time": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Unix timestamp in seconds for this liquidity snapshot."
                     },
                     "liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Total token liquidity in USD at this timestamp."
                     },
                     "exit_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Estimated exit liquidity in USD at this timestamp."
                     },
                     "stable_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Liquidity in USD at this timestamp across pools paired with top coins, counting both sides of each pool."
                     },
                     "total_pairs": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Number of token pairs contributing to the liquidity snapshot."
                     }
                   }
                 }
@@ -9500,10 +9623,12 @@
         "required": ["success", "data"],
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the request completed successfully."
           },
           "data": {
             "type": "object",
+            "description": "Liquidity OHLC candle series for the requested trading pair.",
             "required": [
               "items",
               "direction",
@@ -9515,6 +9640,7 @@
             "properties": {
               "items": {
                 "type": "array",
+                "description": "Liquidity candles ordered by timestamp.",
                 "items": {
                   "type": "object",
                   "required": [
@@ -9546,104 +9672,137 @@
                   ],
                   "properties": {
                     "pair_address": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Pair address this liquidity candle belongs to."
                     },
                     "base_mint": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Base token mint or contract address for the pair."
                     },
                     "quote_mint": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Quote token mint or contract address for the pair."
                     },
                     "timestamp": {
                       "type": "string",
-                      "format": "date-time"
+                      "format": "date-time",
+                      "description": "Human-readable timestamp for the candle open time."
                     },
                     "unix_time": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Unix timestamp in seconds for the candle open time."
                     },
                     "open_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Pair liquidity in USD at the start of the candle."
                     },
                     "high_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest pair liquidity in USD reached during the candle."
                     },
                     "low_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest pair liquidity in USD reached during the candle."
                     },
                     "close_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Pair liquidity in USD at the end of the candle."
                     },
                     "open_base_balance": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Raw base-token reserve balance at the start of the candle."
                     },
                     "high_base_balance": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest raw base-token reserve balance during the candle."
                     },
                     "low_base_balance": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest raw base-token reserve balance during the candle."
                     },
                     "close_base_balance": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Raw base-token reserve balance at the end of the candle."
                     },
                     "open_quote_balance": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Raw quote-token reserve balance at the start of the candle."
                     },
                     "high_quote_balance": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest raw quote-token reserve balance during the candle."
                     },
                     "low_quote_balance": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest raw quote-token reserve balance during the candle."
                     },
                     "close_quote_balance": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Raw quote-token reserve balance at the end of the candle."
                     },
                     "open_base_amount_ui": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "UI-formatted base-token reserve amount at the start of the candle."
                     },
                     "high_base_amount_ui": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest UI-formatted base-token reserve amount during the candle."
                     },
                     "low_base_amount_ui": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest UI-formatted base-token reserve amount during the candle."
                     },
                     "close_base_amount_ui": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "UI-formatted base-token reserve amount at the end of the candle."
                     },
                     "open_quote_amount_ui": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "UI-formatted quote-token reserve amount at the start of the candle."
                     },
                     "high_quote_amount_ui": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest UI-formatted quote-token reserve amount during the candle."
                     },
                     "low_quote_amount_ui": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest UI-formatted quote-token reserve amount during the candle."
                     },
                     "close_quote_amount_ui": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "UI-formatted quote-token reserve amount at the end of the candle."
                     },
                     "base_open_price": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Base token price in USD at the start of the candle."
                     },
                     "base_high_price": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest base token price in USD during the candle."
                     },
                     "base_low_price": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest base token price in USD during the candle."
                     },
                     "base_close_price": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Base token price in USD at the end of the candle."
                     },
                     "quote_open_price": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Quote token price in USD at the start of the candle."
                     },
                     "quote_high_price": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest quote token price in USD during the candle."
                     },
                     "quote_low_price": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest quote token price in USD during the candle."
                     },
                     "quote_close_price": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Quote token price in USD at the end of the candle."
                     }
                   }
                 }
@@ -9680,10 +9839,12 @@
         "required": ["success", "data"],
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the request completed successfully."
           },
           "data": {
             "type": "object",
+            "description": "Liquidity OHLC candle series for the requested token.",
             "required": [
               "items",
               "direction",
@@ -9695,6 +9856,7 @@
             "properties": {
               "items": {
                 "type": "array",
+                "description": "Liquidity candles ordered by timestamp.",
                 "items": {
                   "type": "object",
                   "required": [
@@ -9717,53 +9879,69 @@
                   ],
                   "properties": {
                     "token": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Token address this liquidity candle belongs to."
                     },
                     "timestamp": {
                       "type": "string",
-                      "format": "date-time"
+                      "format": "date-time",
+                      "description": "Human-readable timestamp for the candle open time."
                     },
                     "unix_time": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Unix timestamp in seconds for the candle open time."
                     },
                     "open_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Token liquidity in USD at the start of the candle."
                     },
                     "high_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest token liquidity in USD reached during the candle."
                     },
                     "low_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest token liquidity in USD reached during the candle."
                     },
                     "close_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Token liquidity in USD at the end of the candle."
                     },
                     "open_exit_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Exit liquidity in USD at the start of the candle."
                     },
                     "high_exit_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest exit liquidity in USD reached during the candle."
                     },
                     "low_exit_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest exit liquidity in USD reached during the candle."
                     },
                     "close_exit_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Exit liquidity in USD at the end of the candle."
                     },
                     "open_stable_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Liquidity in USD at the start of the candle across pools paired with top coins, counting both sides of each pool."
                     },
                     "high_stable_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Highest liquidity in USD during the candle across pools paired with top coins, counting both sides of each pool."
                     },
                     "low_stable_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Lowest liquidity in USD during the candle across pools paired with top coins, counting both sides of each pool."
                     },
                     "close_stable_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Liquidity in USD at the end of the candle across pools paired with top coins, counting both sides of each pool."
                     },
                     "total_pairs": {
-                      "type": "integer"
+                      "type": "integer",
+                      "description": "Number of token pairs contributing to the liquidity snapshot."
                     }
                   }
                 }
@@ -9821,7 +9999,6 @@
                     "address",
                     "type",
                     "unix_time",
-                    "currency",
                     "v_usd"
                   ],
                   "properties": {
@@ -9906,8 +10083,7 @@
                     "address",
                     "type",
                     "unix_time",
-                    "currency",
-                    "v_usd"
+                    "currency"
                   ],
                   "properties": {
                     "o": {
@@ -11311,11 +11487,10 @@
             "description": "Number of token decimals."
           },
           "extensions": {
-            "type": ["object", "null"],
             "description": "Optional social links and external metadata.",
-            "additionalProperties": {
-              "type": ["string", "number", "boolean", "null"]
-            }
+            "additionalProperties": {},
+            "type": "object",
+            "nullable": true
           },
           "market_cap": {
             "type": "number",
@@ -11366,16 +11541,19 @@
                 "additionalProperties": true,
                 "properties": {
                   "block_time": {
-                    "type": ["integer", "null"],
-                    "description": "Block timestamp in Unix seconds for the recorded event."
+                    "description": "Block timestamp in Unix seconds for the recorded event.",
+                    "type": "integer",
+                    "nullable": true
                   },
                   "slot": {
-                    "type": ["integer", "null"],
-                    "description": "Solana slot for the recorded event."
+                    "description": "Solana slot for the recorded event.",
+                    "type": "integer",
+                    "nullable": true
                   },
                   "tx_hash": {
-                    "type": ["string", "null"],
-                    "description": "Transaction signature that recorded the event."
+                    "description": "Transaction signature that recorded the event.",
+                    "type": "string",
+                    "nullable": true
                   }
                 }
               },
@@ -11400,24 +11578,29 @@
                 "additionalProperties": true,
                 "properties": {
                   "address": {
-                    "type": ["string", "null"],
-                    "description": "Pool address associated with the meme token launch."
+                    "description": "Pool address associated with the meme token launch.",
+                    "type": "string",
+                    "nullable": true
                   },
                   "real_sol_reserves": {
-                    "type": ["string", "null"],
-                    "description": "Observed SOL reserves in the bonding curve or launch pool."
+                    "description": "Observed SOL reserves in the bonding curve or launch pool.",
+                    "type": "string",
+                    "nullable": true
                   },
                   "real_token_reserves": {
-                    "type": ["string", "null"],
-                    "description": "Observed token reserves in the launch pool."
+                    "description": "Observed token reserves in the launch pool.",
+                    "type": "string",
+                    "nullable": true
                   },
                   "virtual_token_reserves": {
-                    "type": ["string", "null"],
-                    "description": "Virtual token reserves used by the launch mechanism when applicable."
+                    "description": "Virtual token reserves used by the launch mechanism when applicable.",
+                    "type": "string",
+                    "nullable": true
                   },
                   "token_total_supply": {
-                    "type": ["string", "null"],
-                    "description": "Total token supply tracked by the launch pool."
+                    "description": "Total token supply tracked by the launch pool.",
+                    "type": "string",
+                    "nullable": true
                   }
                 }
               },
@@ -11434,20 +11617,23 @@
                 "description": "Platform program or contract identifier for the launch source."
               },
               "graduated_time": {
-                "type": ["integer", "null"],
-                "description": "Unix timestamp in seconds when the token graduated, if it has graduated."
+                "description": "Unix timestamp in seconds when the token graduated, if it has graduated.",
+                "type": "integer",
+                "nullable": true
               },
               "updated_at": {
                 "type": "object",
                 "additionalProperties": true,
                 "properties": {
                   "tx_hash": {
-                    "type": ["string", "null"],
-                    "description": "Transaction signature of the last tracked metadata update."
+                    "description": "Transaction signature of the last tracked metadata update.",
+                    "type": "string",
+                    "nullable": true
                   },
                   "slot": {
-                    "type": ["integer", "null"],
-                    "description": "Slot of the last tracked metadata update."
+                    "description": "Slot of the last tracked metadata update.",
+                    "type": "integer",
+                    "nullable": true
                   }
                 }
               },
@@ -11456,16 +11642,19 @@
                 "additionalProperties": true,
                 "properties": {
                   "block_time": {
-                    "type": ["integer", "null"],
-                    "description": "Block timestamp in Unix seconds for the recorded event."
+                    "description": "Block timestamp in Unix seconds for the recorded event.",
+                    "type": "integer",
+                    "nullable": true
                   },
                   "slot": {
-                    "type": ["integer", "null"],
-                    "description": "Solana slot for the recorded event."
+                    "description": "Solana slot for the recorded event.",
+                    "type": "integer",
+                    "nullable": true
                   },
                   "tx_hash": {
-                    "type": ["string", "null"],
-                    "description": "Transaction signature that recorded the event."
+                    "description": "Transaction signature that recorded the event.",
+                    "type": "string",
+                    "nullable": true
                   }
                 }
               }
@@ -11476,8 +11665,9 @@
             "description": "USD trading volume during the latest 1m window."
           },
           "volume_1m_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 1m window."
+            "description": "Percentage change in USD trading volume versus the previous 1m window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_1m_percent": {
             "type": "number",
@@ -11488,8 +11678,9 @@
             "description": "USD trading volume during the latest 5m window."
           },
           "volume_5m_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 5m window."
+            "description": "Percentage change in USD trading volume versus the previous 5m window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_5m_percent": {
             "type": "number",
@@ -11500,8 +11691,9 @@
             "description": "USD trading volume during the latest 30m window."
           },
           "volume_30m_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 30m window."
+            "description": "Percentage change in USD trading volume versus the previous 30m window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_30m_percent": {
             "type": "number",
@@ -11512,8 +11704,9 @@
             "description": "USD trading volume during the latest 1h window."
           },
           "volume_1h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 1h window."
+            "description": "Percentage change in USD trading volume versus the previous 1h window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_1h_percent": {
             "type": "number",
@@ -11524,8 +11717,9 @@
             "description": "USD trading volume during the latest 2h window."
           },
           "volume_2h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 2h window."
+            "description": "Percentage change in USD trading volume versus the previous 2h window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_2h_percent": {
             "type": "number",
@@ -11536,8 +11730,9 @@
             "description": "USD trading volume during the latest 4h window."
           },
           "volume_4h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 4h window."
+            "description": "Percentage change in USD trading volume versus the previous 4h window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_4h_percent": {
             "type": "number",
@@ -11548,8 +11743,9 @@
             "description": "USD trading volume during the latest 8h window."
           },
           "volume_8h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 8h window."
+            "description": "Percentage change in USD trading volume versus the previous 8h window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_8h_percent": {
             "type": "number",
@@ -11560,8 +11756,9 @@
             "description": "USD trading volume during the latest 24h window."
           },
           "volume_24h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 24h window."
+            "description": "Percentage change in USD trading volume versus the previous 24h window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_24h_percent": {
             "type": "number",
@@ -11572,8 +11769,9 @@
             "description": "USD trading volume during the latest 7d window."
           },
           "volume_7d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 7d window."
+            "description": "Percentage change in USD trading volume versus the previous 7d window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_7d_percent": {
             "type": "number",
@@ -11584,8 +11782,9 @@
             "description": "USD trading volume during the latest 30d window."
           },
           "volume_30d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in USD trading volume versus the previous 30d window."
+            "description": "Percentage change in USD trading volume versus the previous 30d window.",
+            "type": "number",
+            "nullable": true
           },
           "price_change_30d_percent": {
             "type": "number",
@@ -11636,104 +11835,117 @@
             "description": "Buy-side trade count during the latest 24h window."
           },
           "buy_24h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in buy-side trade count versus the previous 24h window."
+            "description": "Percentage change in buy-side trade count versus the previous 24h window.",
+            "type": "number",
+            "nullable": true
           },
           "volume_buy_24h_usd": {
             "type": "number",
             "description": "Buy-side USD volume during the latest 24h window."
           },
           "volume_buy_24h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in buy-side USD volume versus the previous 24h window."
+            "description": "Percentage change in buy-side USD volume versus the previous 24h window.",
+            "type": "number",
+            "nullable": true
           },
           "sell_24h": {
             "type": "integer",
             "description": "Sell-side trade count during the latest 24h window."
           },
           "sell_24h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in sell-side trade count versus the previous 24h window."
+            "description": "Percentage change in sell-side trade count versus the previous 24h window.",
+            "type": "number",
+            "nullable": true
           },
           "volume_sell_24h_usd": {
             "type": "number",
             "description": "Sell-side USD volume during the latest 24h window."
           },
           "volume_sell_24h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in sell-side USD volume versus the previous 24h window."
+            "description": "Percentage change in sell-side USD volume versus the previous 24h window.",
+            "type": "number",
+            "nullable": true
           },
           "buy_7d": {
             "type": "integer",
             "description": "Buy-side trade count during the latest 7d window."
           },
           "buy_7d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in buy-side trade count versus the previous 7d window."
+            "description": "Percentage change in buy-side trade count versus the previous 7d window.",
+            "type": "number",
+            "nullable": true
           },
           "volume_buy_7d_usd": {
             "type": "number",
             "description": "Buy-side USD volume during the latest 7d window."
           },
           "volume_buy_7d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in buy-side USD volume versus the previous 7d window."
+            "description": "Percentage change in buy-side USD volume versus the previous 7d window.",
+            "type": "number",
+            "nullable": true
           },
           "sell_7d": {
             "type": "integer",
             "description": "Sell-side trade count during the latest 7d window."
           },
           "sell_7d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in sell-side trade count versus the previous 7d window."
+            "description": "Percentage change in sell-side trade count versus the previous 7d window.",
+            "type": "number",
+            "nullable": true
           },
           "volume_sell_7d_usd": {
             "type": "number",
             "description": "Sell-side USD volume during the latest 7d window."
           },
           "volume_sell_7d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in sell-side USD volume versus the previous 7d window."
+            "description": "Percentage change in sell-side USD volume versus the previous 7d window.",
+            "type": "number",
+            "nullable": true
           },
           "buy_30d": {
             "type": "integer",
             "description": "Buy-side trade count during the latest 30d window."
           },
           "buy_30d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in buy-side trade count versus the previous 30d window."
+            "description": "Percentage change in buy-side trade count versus the previous 30d window.",
+            "type": "number",
+            "nullable": true
           },
           "volume_buy_30d_usd": {
             "type": "number",
             "description": "Buy-side USD volume during the latest 30d window."
           },
           "volume_buy_30d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in buy-side USD volume versus the previous 30d window."
+            "description": "Percentage change in buy-side USD volume versus the previous 30d window.",
+            "type": "number",
+            "nullable": true
           },
           "sell_30d": {
             "type": "integer",
             "description": "Sell-side trade count during the latest 30d window."
           },
           "sell_30d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in sell-side trade count versus the previous 30d window."
+            "description": "Percentage change in sell-side trade count versus the previous 30d window.",
+            "type": "number",
+            "nullable": true
           },
           "volume_sell_30d_usd": {
             "type": "number",
             "description": "Sell-side USD volume during the latest 30d window."
           },
           "volume_sell_30d_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in sell-side USD volume versus the previous 30d window."
+            "description": "Percentage change in sell-side USD volume versus the previous 30d window.",
+            "type": "number",
+            "nullable": true
           },
           "unique_wallet_24h": {
             "type": "integer",
             "description": "Number of distinct wallets that traded the token during the latest 24-hour window."
           },
           "unique_wallet_24h_change_percent": {
-            "type": ["number", "null"],
-            "description": "Percentage change in distinct trading wallets versus the previous 24-hour window."
+            "description": "Percentage change in distinct trading wallets versus the previous 24-hour window.",
+            "type": "number",
+            "nullable": true
           }
         }
       },
@@ -11801,14 +12013,7 @@
       },
       "DefiTokenMetadataObject": {
         "type": "object",
-        "required": [
-          "address",
-          "symbol",
-          "name",
-          "decimals",
-          "extensions",
-          "logoURI"
-        ],
+        "required": ["address", "symbol", "name", "decimals", "extensions"],
         "properties": {
           "address": {
             "type": "string",
@@ -11948,7 +12153,6 @@
         "type": "object",
         "required": [
           "address",
-          "liquidity",
           "last_trade_unix_time",
           "last_trade_human_time",
           "price",
@@ -13151,12 +13355,20 @@
             "description": "Number of token decimals."
           },
           "price": {
-            "type": ["number", "null"],
-            "description": "Indexed USD price of the token at the transaction time."
+            "description": "Indexed USD price of the token at the transaction time.",
+            "type": "number",
+            "nullable": true
           },
           "amount": {
-            "type": ["number", "string"],
-            "description": "Raw token amount before decimal scaling."
+            "description": "Raw token amount before decimal scaling.",
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "ui_amount": {
             "type": "number",
@@ -13167,12 +13379,20 @@
             "description": "Signed human-readable balance change for this leg."
           },
           "nearest_price": {
-            "type": ["number", "null"],
-            "description": "Closest indexed USD price near the transaction time when available."
+            "description": "Closest indexed USD price near the transaction time when available.",
+            "type": "number",
+            "nullable": true
           },
           "change_amount": {
-            "type": ["number", "string"],
-            "description": "Signed raw balance change for this leg when returned."
+            "description": "Signed raw balance change for this leg when returned.",
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "type": {
             "type": "string",
@@ -13187,8 +13407,9 @@
             "description": "Whether this token uses Solana Token-2022 scaled UI amounts."
           },
           "multiplier": {
-            "type": ["number", "null"],
-            "description": "Scaled UI multiplier for Token-2022 assets when available."
+            "description": "Scaled UI multiplier for Token-2022 assets when available.",
+            "type": "number",
+            "nullable": true
           }
         }
       },
@@ -13218,12 +13439,14 @@
             "description": "Transaction signature or hash."
           },
           "ins_index": {
-            "type": ["integer", "null"],
-            "description": "Instruction index within the transaction."
+            "description": "Instruction index within the transaction.",
+            "type": "integer",
+            "nullable": true
           },
           "inner_ins_index": {
-            "type": ["integer", "null"],
-            "description": "Inner instruction index when the trade happened inside a nested call."
+            "description": "Inner instruction index when the trade happened inside a nested call.",
+            "type": "integer",
+            "nullable": true
           },
           "block_unix_time": {
             "type": "integer",
@@ -13261,32 +13484,39 @@
             "description": "Trade side relative to the requested token when available."
           },
           "alias": {
-            "type": ["string", "null"],
-            "description": "Optional human-readable label for the owner wallet."
+            "description": "Optional human-readable label for the owner wallet.",
+            "type": "string",
+            "nullable": true
           },
           "price_pair": {
-            "type": ["number", "null"],
-            "description": "Executed pair price derived from the traded amounts."
+            "description": "Executed pair price derived from the traded amounts.",
+            "type": "number",
+            "nullable": true
           },
           "base_price": {
-            "type": ["number", "null"],
-            "description": "Indexed USD price of the base token at the transaction time."
+            "description": "Indexed USD price of the base token at the transaction time.",
+            "type": "number",
+            "nullable": true
           },
           "quote_price": {
-            "type": ["number", "null"],
-            "description": "Indexed USD price of the quote token at the transaction time."
+            "description": "Indexed USD price of the quote token at the transaction time.",
+            "type": "number",
+            "nullable": true
           },
           "pool_id": {
-            "type": ["string", "null"],
-            "description": "Pool or market address associated with the trade."
+            "description": "Pool or market address associated with the trade.",
+            "type": "string",
+            "nullable": true
           },
           "address": {
-            "type": ["string", "null"],
-            "description": "Pool, pair, or contract address associated with the transaction context."
+            "description": "Pool, pair, or contract address associated with the transaction context.",
+            "type": "string",
+            "nullable": true
           },
           "interacted_program_id": {
-            "type": ["string", "null"],
-            "description": "Program or contract address directly interacted with by the transaction."
+            "description": "Program or contract address directly interacted with by the transaction.",
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -13726,8 +13956,9 @@
             "description": "Current mark price used for PnL and liquidation calculations."
           },
           "liquidation_price": {
-            "type": ["number", "null"],
-            "description": "Estimated liquidation price of the position when available."
+            "description": "Estimated liquidation price of the position when available.",
+            "type": "number",
+            "nullable": true
           },
           "margin_used": {
             "type": "number",
@@ -13738,8 +13969,9 @@
             "description": "Current notional value of the open position."
           },
           "roe": {
-            "type": ["number", "null"],
-            "description": "Return on equity for the position when the endpoint provides it."
+            "description": "Return on equity for the position when the endpoint provides it.",
+            "type": "number",
+            "nullable": true
           },
           "size": {
             "type": "number",
@@ -14289,7 +14521,7 @@
                     },
                     "tags": {
                       "type": "array",
-                      "description": "Wallet classification tags. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`. Empty when the wallet carries no tag.",
+                      "description": "Wallet classification tags. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`. Empty when the wallet carries no tag.",
                       "items": {
                         "type": "string",
                         "enum": [
@@ -14297,7 +14529,8 @@
                           "sniper",
                           "insider",
                           "dev",
-                          "smart_trader"
+                          "smart_trader",
+                          "kol"
                         ]
                       }
                     }
@@ -14410,7 +14643,7 @@
                 },
                 "labels": {
                   "type": "array",
-                  "description": "Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`.",
+                  "description": "Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`.",
                   "items": {
                     "type": "string",
                     "enum": [
@@ -14418,7 +14651,8 @@
                       "sniper",
                       "insider",
                       "dev",
-                      "smart_trader"
+                      "smart_trader",
+                      "kol"
                     ]
                   }
                 }
@@ -14517,7 +14751,7 @@
               },
               "tags": {
                 "type": "array",
-                "description": "Breakdown by holder tag, one entry per tag. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`. A tag with no matching holder is still returned, with zeroed metrics.",
+                "description": "Breakdown by holder tag, one entry per tag. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`. A tag with no matching holder is still returned, with zeroed metrics.",
                 "items": {
                   "type": "object",
                   "properties": {
@@ -14528,7 +14762,8 @@
                         "sniper",
                         "insider",
                         "dev",
-                        "smart_trader"
+                        "smart_trader",
+                        "kol"
                       ],
                       "description": "Holder category tag."
                     },
@@ -14643,10 +14878,10 @@
                           },
                           "tags": {
                             "type": "array",
-                            "description": "Wallet tags for this token. Supported tags: `dev`, `sniper`, `smart_trader`.",
+                            "description": "Wallet tags for this token. Supported tags: `dev`, `sniper`, `smart_trader`, `kol`.",
                             "items": {
                               "type": "string",
-                              "enum": ["dev", "sniper", "smart_trader"]
+                              "enum": ["dev", "sniper", "smart_trader", "kol"]
                             }
                           },
                           "is_top_10_holder": {
@@ -14697,7 +14932,7 @@
                 "properties": {
                   "tags": {
                     "type": "object",
-                    "description": "One series per tag, keyed by tag name. Supported tags: `dev`, `sniper`, `smart_trader`. Only the tags requested via the tags parameter are returned. OVERLAPPING: a wallet tagged both dev and sniper is counted in both series, so summing across these keys double-counts. Use tag_combinations when you need a total.",
+                    "description": "One series per tag, keyed by tag name. Supported tags: `dev`, `sniper`, `smart_trader`, `kol`. Only the tags requested via the tags parameter are returned. OVERLAPPING: a wallet tagged both dev and sniper is counted in both series, so summing across these keys double-counts. Use tag_combinations when you need a total.",
                     "properties": {
                       "dev": {
                         "type": "array",
@@ -14836,12 +15071,58 @@
                             }
                           }
                         }
+                      },
+                      "kol": {
+                        "type": "array",
+                        "description": "Time series of buckets, ordered by time ascending. Buckets with no activity are omitted.",
+                        "items": {
+                          "type": "object",
+                          "description": "One time bucket of trading activity for a wallet group. Volumes are leg-based and gross: a transaction that both buys and sells counts on both sides, with no netting.",
+                          "properties": {
+                            "unix_time": {
+                              "type": "integer",
+                              "description": "Bucket open time as a unix timestamp in seconds."
+                            },
+                            "volume_buy": {
+                              "type": "number",
+                              "description": "Token amount bought by the group in this bucket."
+                            },
+                            "volume_sell": {
+                              "type": "number",
+                              "description": "Token amount sold by the group in this bucket."
+                            },
+                            "volume_buy_usd": {
+                              "type": "number",
+                              "description": "USD value of the buy volume in this bucket."
+                            },
+                            "volume_sell_usd": {
+                              "type": "number",
+                              "description": "USD value of the sell volume in this bucket."
+                            },
+                            "wallet_buy_count": {
+                              "type": "integer",
+                              "description": "Number of distinct wallets in the group with a buy leg in this bucket."
+                            },
+                            "wallet_sell_count": {
+                              "type": "integer",
+                              "description": "Number of distinct wallets in the group with a sell leg in this bucket."
+                            },
+                            "tx_buy_count": {
+                              "type": "integer",
+                              "description": "Number of (wallet, transaction) pairs with a buy leg. A bundled transaction touching N wallets counts N times, so this is not a distinct transaction count."
+                            },
+                            "tx_sell_count": {
+                              "type": "integer",
+                              "description": "Number of (wallet, transaction) pairs with a sell leg. A bundled transaction touching N wallets counts N times, so this is not a distinct transaction count."
+                            }
+                          }
+                        }
                       }
                     }
                   },
                   "tag_combinations": {
                     "type": "object",
-                    "description": "One series per exact tag set, keyed by the tags joined with an underscore in the order dev, sniper, smart_trader (for example `dev`, `dev_sniper`, `dev_sniper_smart_trader`). DISJOINT: every wallet falls into exactly one key, so summing across keys yields the token total. Returned only when include_tag_combinations=true.",
+                    "description": "One series per exact tag set, keyed by the tags joined with an underscore in the order dev, sniper, smart_trader, kol (for example `dev`, `dev_sniper`, `dev_sniper_smart_trader_kol`). DISJOINT: every wallet falls into exactly one key, so summing across keys yields the token total. Returned only when include_tag_combinations=true.",
                     "additionalProperties": {
                       "type": "array",
                       "description": "Time series of buckets, ordered by time ascending. Buckets with no activity are omitted.",
@@ -15080,8 +15361,15 @@
             "description": "Number of token decimals."
           },
           "balance": {
-            "type": ["number", "string"],
-            "description": "Raw token balance before decimal scaling."
+            "description": "Raw token balance before decimal scaling.",
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "uiAmount": {
             "type": "number",
@@ -15128,8 +15416,15 @@
             "description": "Current USD value of the token balance."
           },
           "value": {
-            "type": ["number", "string"],
-            "description": "Current USD value of the token balance when the response uses `value`."
+            "description": "Current USD value of the token balance when the response uses `value`.",
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "amount": {
             "type": "number",
@@ -15140,8 +15435,9 @@
             "description": "Whether the token uses Solana Token-2022 scaled UI amounts."
           },
           "multiplier": {
-            "type": ["number", "null"],
-            "description": "Scaled UI multiplier for Token-2022 assets when available."
+            "description": "Scaled UI multiplier for Token-2022 assets when available.",
+            "type": "number",
+            "nullable": true
           }
         }
       },
@@ -15211,12 +15507,26 @@
                     "description": "Transaction signature or hash."
                   },
                   "blockNumber": {
-                    "type": ["integer", "string"],
-                    "description": "Block or slot number."
+                    "description": "Block or slot number.",
+                    "oneOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
                   },
                   "blockTime": {
-                    "type": ["integer", "string"],
-                    "description": "Block time or timestamp for the transaction."
+                    "description": "Block time or timestamp for the transaction.",
+                    "oneOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
                   },
                   "status": {
                     "type": "boolean",
@@ -15231,8 +15541,15 @@
                     "description": "Recipient wallet or account address."
                   },
                   "fee": {
-                    "type": ["number", "string"],
-                    "description": "Transaction fee paid on-chain."
+                    "description": "Transaction fee paid on-chain.",
+                    "oneOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
                   },
                   "mainAction": {
                     "type": "string",
@@ -15247,8 +15564,9 @@
                     }
                   },
                   "contractLabel": {
-                    "type": ["string", "null"],
-                    "description": "Optional human-readable contract or protocol label."
+                    "description": "Optional human-readable contract or protocol label.",
+                    "type": "string",
+                    "nullable": true
                   },
                   "tokenTransfers": {
                     "type": "array",
@@ -15287,8 +15605,15 @@
                       "description": "Human-readable event time."
                     },
                     "block_number": {
-                      "type": ["integer", "string"],
-                      "description": "Block or slot number of the event."
+                      "description": "Block or slot number of the event.",
+                      "oneOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     },
                     "block_unix_time": {
                       "type": "integer",
@@ -15307,16 +15632,37 @@
                       "description": "Transaction signature or hash."
                     },
                     "pre_balance": {
-                      "type": ["number", "string"],
-                      "description": "Balance before the change."
+                      "description": "Balance before the change.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     },
                     "post_balance": {
-                      "type": ["number", "string"],
-                      "description": "Balance after the change."
+                      "description": "Balance after the change.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     },
                     "amount": {
-                      "type": ["number", "string"],
-                      "description": "Signed balance delta for the event."
+                      "description": "Signed balance delta for the event.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     },
                     "token_info": {
                       "type": "object",
@@ -15366,8 +15712,15 @@
                 "description": "Display currency used for valuation."
               },
               "total_value": {
-                "type": ["number", "string"],
-                "description": "Current total net worth in the selected currency."
+                "description": "Current total net worth in the selected currency.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "current_timestamp": {
                 "type": "string",
@@ -15447,8 +15800,15 @@
                 "description": "Unix timestamp in seconds of the first funding event."
               },
               "amount": {
-                "type": ["number", "string"],
-                "description": "Amount transferred in the first funding event, in the token's smallest unit."
+                "description": "Amount transferred in the first funding event, in the token's smallest unit.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "tx_hash": {
                 "type": "string",
@@ -15535,16 +15895,37 @@
                       "description": "Number of token decimals."
                     },
                     "balance": {
-                      "type": ["number", "string"],
-                      "description": "Raw or human-readable asset balance, depending on the endpoint serializer."
+                      "description": "Raw or human-readable asset balance, depending on the endpoint serializer.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     },
                     "price": {
-                      "type": ["number", "string"],
-                      "description": "Indexed token price in the selected currency."
+                      "description": "Indexed token price in the selected currency.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     },
                     "value": {
-                      "type": ["number", "string"],
-                      "description": "Asset valuation in the selected currency."
+                      "description": "Asset valuation in the selected currency.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     }
                   }
                 }
@@ -15608,16 +15989,37 @@
                       "description": "Timestamp of the history point."
                     },
                     "net_worth": {
-                      "type": ["number", "string"],
-                      "description": "Net worth at this timestamp."
+                      "description": "Net worth at this timestamp.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     },
                     "net_worth_change": {
-                      "type": ["number", "string"],
-                      "description": "Absolute net-worth change versus the comparison baseline."
+                      "description": "Absolute net-worth change versus the comparison baseline.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     },
                     "net_worth_change_percent": {
-                      "type": ["number", "string"],
-                      "description": "Percentage net-worth change versus the comparison baseline."
+                      "description": "Percentage net-worth change versus the comparison baseline.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     }
                   }
                 }
@@ -15700,28 +16102,70 @@
                       "additionalProperties": true,
                       "properties": {
                         "total_buy": {
-                          "type": ["number", "string"],
-                          "description": "Total number of buy trades."
+                          "description": "Total number of buy trades.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "total_sell": {
-                          "type": ["number", "string"],
-                          "description": "Total number of sell trades."
+                          "description": "Total number of sell trades.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "total_trade": {
-                          "type": ["number", "string"],
-                          "description": "Combined total number of buy and sell trades."
+                          "description": "Combined total number of buy and sell trades.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "total_win": {
-                          "type": ["number", "string"],
-                          "description": "Number of realized winning trades or tokens."
+                          "description": "Number of realized winning trades or tokens.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "total_loss": {
-                          "type": ["number", "string"],
-                          "description": "Number of realized losing trades or tokens."
+                          "description": "Number of realized losing trades or tokens.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "win_rate": {
-                          "type": ["number", "string"],
-                          "description": "Winning rate across realized trades or tokens."
+                          "description": "Winning rate across realized trades or tokens.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         }
                       }
                     },
@@ -15730,16 +16174,37 @@
                       "additionalProperties": true,
                       "properties": {
                         "total_bought_amount": {
-                          "type": ["number", "string"],
-                          "description": "Total token quantity bought."
+                          "description": "Total token quantity bought.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "total_sold_amount": {
-                          "type": ["number", "string"],
-                          "description": "Total token quantity sold."
+                          "description": "Total token quantity sold.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "holding": {
-                          "type": ["number", "string"],
-                          "description": "Current token quantity still held."
+                          "description": "Current token quantity still held.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         }
                       }
                     },
@@ -15748,20 +16213,48 @@
                       "additionalProperties": true,
                       "properties": {
                         "cost_of_quantity_sold": {
-                          "type": ["number", "string"],
-                          "description": "Cost basis in USD for the quantity that has been sold."
+                          "description": "Cost basis in USD for the quantity that has been sold.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "total_invested": {
-                          "type": ["number", "string"],
-                          "description": "Total USD spent on buys."
+                          "description": "Total USD spent on buys.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "total_sold": {
-                          "type": ["number", "string"],
-                          "description": "Total USD received from sells."
+                          "description": "Total USD received from sells.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "current_value": {
-                          "type": ["number", "string"],
-                          "description": "Current USD market value of the remaining position."
+                          "description": "Current USD market value of the remaining position.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         }
                       }
                     },
@@ -15770,32 +16263,81 @@
                       "additionalProperties": true,
                       "properties": {
                         "realized_profit_usd": {
-                          "type": ["number", "string"],
-                          "description": "Realized profit and loss in USD."
+                          "description": "Realized profit and loss in USD.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "realized_profit_percent": {
-                          "type": ["number", "string"],
-                          "description": "Realized profit and loss percentage relative to sold cost basis."
+                          "description": "Realized profit and loss percentage relative to sold cost basis.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "unrealized_usd": {
-                          "type": ["number", "string"],
-                          "description": "Unrealized mark-to-market profit and loss in USD."
+                          "description": "Unrealized mark-to-market profit and loss in USD.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "unrealized_percent": {
-                          "type": ["number", "string"],
-                          "description": "Unrealized mark-to-market profit and loss percentage."
+                          "description": "Unrealized mark-to-market profit and loss percentage.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "total_usd": {
-                          "type": ["number", "string"],
-                          "description": "Combined realized and unrealized profit and loss in USD."
+                          "description": "Combined realized and unrealized profit and loss in USD.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "total_percent": {
-                          "type": ["number", "string"],
-                          "description": "Combined realized and unrealized profit and loss percentage."
+                          "description": "Combined realized and unrealized profit and loss percentage.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         },
                         "avg_profit_per_trade_usd": {
-                          "type": ["number", "string"],
-                          "description": "Average profit and loss per trade in USD."
+                          "description": "Average profit and loss per trade in USD.",
+                          "oneOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
                         }
                       }
                     },
@@ -15804,16 +16346,19 @@
                       "additionalProperties": true,
                       "properties": {
                         "current_price": {
-                          "type": ["number", "null"],
-                          "description": "Current indexed token price in USD."
+                          "description": "Current indexed token price in USD.",
+                          "type": "number",
+                          "nullable": true
                         },
                         "avg_buy_cost": {
-                          "type": ["number", "null"],
-                          "description": "Average buy cost per token in USD."
+                          "description": "Average buy cost per token in USD.",
+                          "type": "number",
+                          "nullable": true
                         },
                         "avg_sell_cost": {
-                          "type": ["number", "null"],
-                          "description": "Average sell price per token in USD."
+                          "description": "Average sell price per token in USD.",
+                          "type": "number",
+                          "nullable": true
                         }
                       }
                     }
@@ -15848,28 +16393,70 @@
                     "additionalProperties": true,
                     "properties": {
                       "total_buy": {
-                        "type": ["number", "string"],
-                        "description": "Total number of buy trades."
+                        "description": "Total number of buy trades.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_sell": {
-                        "type": ["number", "string"],
-                        "description": "Total number of sell trades."
+                        "description": "Total number of sell trades.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_trade": {
-                        "type": ["number", "string"],
-                        "description": "Combined total number of buy and sell trades."
+                        "description": "Combined total number of buy and sell trades.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_win": {
-                        "type": ["number", "string"],
-                        "description": "Number of realized winning trades or tokens."
+                        "description": "Number of realized winning trades or tokens.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_loss": {
-                        "type": ["number", "string"],
-                        "description": "Number of realized losing trades or tokens."
+                        "description": "Number of realized losing trades or tokens.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "win_rate": {
-                        "type": ["number", "string"],
-                        "description": "Winning rate across realized trades or tokens."
+                        "description": "Winning rate across realized trades or tokens.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       }
                     }
                   },
@@ -15878,16 +16465,37 @@
                     "additionalProperties": true,
                     "properties": {
                       "total_invested": {
-                        "type": ["number", "string"],
-                        "description": "USD spent on all buys."
+                        "description": "USD spent on all buys.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_sold": {
-                        "type": ["number", "string"],
-                        "description": "USD received from all sells."
+                        "description": "USD received from all sells.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "current_value": {
-                        "type": ["number", "string"],
-                        "description": "Current USD value of open positions when included in the response."
+                        "description": "Current USD value of open positions when included in the response.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       }
                     }
                   },
@@ -15896,24 +16504,59 @@
                     "additionalProperties": true,
                     "properties": {
                       "realized_profit_usd": {
-                        "type": ["number", "string"],
-                        "description": "Realized profit and loss in USD."
+                        "description": "Realized profit and loss in USD.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "realized_profit_percent": {
-                        "type": ["number", "string"],
-                        "description": "Realized profit and loss percentage."
+                        "description": "Realized profit and loss percentage.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "unrealized_usd": {
-                        "type": ["number", "string"],
-                        "description": "Unrealized profit and loss in USD."
+                        "description": "Unrealized profit and loss in USD.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_usd": {
-                        "type": ["number", "string"],
-                        "description": "Combined realized and unrealized profit and loss in USD."
+                        "description": "Combined realized and unrealized profit and loss in USD.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "avg_profit_per_trade_usd": {
-                        "type": ["number", "string"],
-                        "description": "Average realized profit and loss per trade in USD."
+                        "description": "Average realized profit and loss per trade in USD.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       }
                     }
                   }
@@ -15987,28 +16630,70 @@
             "additionalProperties": true,
             "properties": {
               "total_buy": {
-                "type": ["number", "string"],
-                "description": "Total number of buy trades."
+                "description": "Total number of buy trades.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "total_sell": {
-                "type": ["number", "string"],
-                "description": "Total number of sell trades."
+                "description": "Total number of sell trades.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "total_trade": {
-                "type": ["number", "string"],
-                "description": "Combined total number of buy and sell trades."
+                "description": "Combined total number of buy and sell trades.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "total_win": {
-                "type": ["number", "string"],
-                "description": "Number of realized winning trades or tokens."
+                "description": "Number of realized winning trades or tokens.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "total_loss": {
-                "type": ["number", "string"],
-                "description": "Number of realized losing trades or tokens."
+                "description": "Number of realized losing trades or tokens.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "win_rate": {
-                "type": ["number", "string"],
-                "description": "Winning rate across realized trades or tokens."
+                "description": "Winning rate across realized trades or tokens.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               }
             }
           },
@@ -16017,16 +16702,37 @@
             "additionalProperties": true,
             "properties": {
               "total_bought_amount": {
-                "type": ["number", "string"],
-                "description": "Total token quantity bought."
+                "description": "Total token quantity bought.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "total_sold_amount": {
-                "type": ["number", "string"],
-                "description": "Total token quantity sold."
+                "description": "Total token quantity sold.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "holding": {
-                "type": ["number", "string"],
-                "description": "Current token quantity still held."
+                "description": "Current token quantity still held.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               }
             }
           },
@@ -16035,20 +16741,48 @@
             "additionalProperties": true,
             "properties": {
               "cost_of_quantity_sold": {
-                "type": ["number", "string"],
-                "description": "Cost basis in USD for the quantity that has been sold."
+                "description": "Cost basis in USD for the quantity that has been sold.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "total_invested": {
-                "type": ["number", "string"],
-                "description": "Total USD spent on buys."
+                "description": "Total USD spent on buys.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "total_sold": {
-                "type": ["number", "string"],
-                "description": "Total USD received from sells."
+                "description": "Total USD received from sells.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "current_value": {
-                "type": ["number", "string"],
-                "description": "Current USD market value of the remaining position."
+                "description": "Current USD market value of the remaining position.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               }
             }
           },
@@ -16057,32 +16791,81 @@
             "additionalProperties": true,
             "properties": {
               "realized_profit_usd": {
-                "type": ["number", "string"],
-                "description": "Realized profit and loss in USD."
+                "description": "Realized profit and loss in USD.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "realized_profit_percent": {
-                "type": ["number", "string"],
-                "description": "Realized profit and loss percentage relative to sold cost basis."
+                "description": "Realized profit and loss percentage relative to sold cost basis.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "unrealized_usd": {
-                "type": ["number", "string"],
-                "description": "Unrealized mark-to-market profit and loss in USD."
+                "description": "Unrealized mark-to-market profit and loss in USD.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "unrealized_percent": {
-                "type": ["number", "string"],
-                "description": "Unrealized mark-to-market profit and loss percentage."
+                "description": "Unrealized mark-to-market profit and loss percentage.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "total_usd": {
-                "type": ["number", "string"],
-                "description": "Combined realized and unrealized profit and loss in USD."
+                "description": "Combined realized and unrealized profit and loss in USD.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "total_percent": {
-                "type": ["number", "string"],
-                "description": "Combined realized and unrealized profit and loss percentage."
+                "description": "Combined realized and unrealized profit and loss percentage.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "avg_profit_per_trade_usd": {
-                "type": ["number", "string"],
-                "description": "Average profit and loss per trade in USD."
+                "description": "Average profit and loss per trade in USD.",
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               }
             }
           },
@@ -16091,16 +16874,19 @@
             "additionalProperties": true,
             "properties": {
               "current_price": {
-                "type": ["number", "null"],
-                "description": "Current indexed token price in USD."
+                "description": "Current indexed token price in USD.",
+                "type": "number",
+                "nullable": true
               },
               "avg_buy_cost": {
-                "type": ["number", "null"],
-                "description": "Average buy cost per token in USD."
+                "description": "Average buy cost per token in USD.",
+                "type": "number",
+                "nullable": true
               },
               "avg_sell_cost": {
-                "type": ["number", "null"],
-                "description": "Average sell price per token in USD."
+                "description": "Average sell price per token in USD.",
+                "type": "number",
+                "nullable": true
               }
             }
           }
@@ -16194,12 +16980,14 @@
                       "description": "Whether the mint account is initialized."
                     },
                     "mint_authority": {
-                      "type": ["string", "null"],
-                      "description": "Current mint authority, if minting is still allowed."
+                      "description": "Current mint authority, if minting is still allowed.",
+                      "type": "string",
+                      "nullable": true
                     },
                     "freeze_authority": {
-                      "type": ["string", "null"],
-                      "description": "Current freeze authority, if freezing is supported."
+                      "description": "Current freeze authority, if freezing is supported.",
+                      "type": "string",
+                      "nullable": true
                     },
                     "is_nft": {
                       "type": "boolean",
@@ -16210,8 +16998,9 @@
                       "description": "Metaplex metadata account discriminator or key type."
                     },
                     "update_authority": {
-                      "type": ["string", "null"],
-                      "description": "Metaplex update authority that can change metadata."
+                      "description": "Metaplex update authority that can change metadata.",
+                      "type": "string",
+                      "nullable": true
                     },
                     "name": {
                       "type": "string",
@@ -16259,8 +17048,9 @@
                       "description": "Whether the metadata can still be modified."
                     },
                     "edition_nonce": {
-                      "type": ["integer", "null"],
-                      "description": "Edition nonce when the mint is part of a Metaplex master-edition flow."
+                      "description": "Edition nonce when the mint is part of a Metaplex master-edition flow.",
+                      "type": "integer",
+                      "nullable": true
                     },
                     "token_standard": {
                       "type": "string",
@@ -16346,14 +17136,17 @@
         "required": ["success", "data"],
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the request completed successfully."
           },
           "data": {
             "type": "object",
+            "description": "Latest liquidity snapshots for the requested tokens.",
             "required": ["items"],
             "properties": {
               "items": {
                 "type": "array",
+                "description": "Latest liquidity items for each requested token.",
                 "items": {
                   "type": "object",
                   "required": [
@@ -16365,20 +17158,25 @@
                   ],
                   "properties": {
                     "token": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Token address for this liquidity snapshot."
                     },
                     "liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Current token liquidity in USD."
                     },
                     "exit_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Current estimated exit liquidity in USD."
                     },
                     "stable_liquidity_usd": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "Current liquidity in USD across pools paired with top coins, counting both sides of each pool."
                     },
                     "price": {
                       "type": "number",
-                      "nullable": true
+                      "nullable": true,
+                      "description": "Latest token price used alongside the liquidity snapshot when available."
                     }
                   }
                 }
@@ -16720,8 +17518,15 @@
                   "description": "Destination token account when the chain exposes token-account addresses."
                 },
                 "amount": {
-                  "type": ["number", "string"],
-                  "description": "Raw token amount transferred."
+                  "description": "Raw token amount transferred.",
+                  "oneOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
                 },
                 "ui_amount": {
                   "type": "number",
@@ -16784,8 +17589,15 @@
                   "additionalProperties": true,
                   "properties": {
                     "value": {
-                      "type": ["number", "string"],
-                      "description": "Current net worth of the wallet in the selected currency."
+                      "description": "Current net worth of the wallet in the selected currency.",
+                      "oneOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
                     }
                   }
                 }
@@ -16846,28 +17658,70 @@
                     "additionalProperties": true,
                     "properties": {
                       "total_buy": {
-                        "type": ["number", "string"],
-                        "description": "Total number of buy trades."
+                        "description": "Total number of buy trades.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_sell": {
-                        "type": ["number", "string"],
-                        "description": "Total number of sell trades."
+                        "description": "Total number of sell trades.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_trade": {
-                        "type": ["number", "string"],
-                        "description": "Combined total number of buy and sell trades."
+                        "description": "Combined total number of buy and sell trades.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_win": {
-                        "type": ["number", "string"],
-                        "description": "Number of realized winning trades or tokens."
+                        "description": "Number of realized winning trades or tokens.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_loss": {
-                        "type": ["number", "string"],
-                        "description": "Number of realized losing trades or tokens."
+                        "description": "Number of realized losing trades or tokens.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "win_rate": {
-                        "type": ["number", "string"],
-                        "description": "Winning rate across realized trades or tokens."
+                        "description": "Winning rate across realized trades or tokens.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       }
                     }
                   },
@@ -16876,16 +17730,37 @@
                     "additionalProperties": true,
                     "properties": {
                       "total_invested": {
-                        "type": ["number", "string"],
-                        "description": "USD spent on all buys."
+                        "description": "USD spent on all buys.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_sold": {
-                        "type": ["number", "string"],
-                        "description": "USD received from all sells."
+                        "description": "USD received from all sells.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "current_value": {
-                        "type": ["number", "string"],
-                        "description": "Current USD value of open positions when included in the response."
+                        "description": "Current USD value of open positions when included in the response.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       }
                     }
                   },
@@ -16894,24 +17769,59 @@
                     "additionalProperties": true,
                     "properties": {
                       "realized_profit_usd": {
-                        "type": ["number", "string"],
-                        "description": "Realized profit and loss in USD."
+                        "description": "Realized profit and loss in USD.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "realized_profit_percent": {
-                        "type": ["number", "string"],
-                        "description": "Realized profit and loss percentage."
+                        "description": "Realized profit and loss percentage.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "unrealized_usd": {
-                        "type": ["number", "string"],
-                        "description": "Unrealized profit and loss in USD."
+                        "description": "Unrealized profit and loss in USD.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "total_usd": {
-                        "type": ["number", "string"],
-                        "description": "Combined realized and unrealized profit and loss in USD."
+                        "description": "Combined realized and unrealized profit and loss in USD.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       },
                       "avg_profit_per_trade_usd": {
-                        "type": ["number", "string"],
-                        "description": "Average realized profit and loss per trade in USD."
+                        "description": "Average realized profit and loss per trade in USD.",
+                        "oneOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
                       }
                     }
                   }
@@ -17137,8 +18047,15 @@
                   "description": "Block or slot number of the first funding event."
                 },
                 "balance_change": {
-                  "type": ["number", "string"],
-                  "description": "Balance change caused by the first funding event."
+                  "description": "Balance change caused by the first funding event.",
+                  "oneOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
                 },
                 "token_address": {
                   "type": "string",
@@ -22803,9 +23720,12 @@
         }
       },
       "DefiHistoryPriceUnix": {
-        "description": "JSON object containing list of a token's transactions",
+        "description": "JSON object containing the historical price of a token resolved near the requested unix timestamp",
         "content": {
           "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DefiHistoryPriceUnixResponse"
+            },
             "examples": {
               "Solana": {
                 "value": {
@@ -22837,9 +23757,6 @@
                   "data": null
                 }
               }
-            },
-            "schema": {
-              "$ref": "#/components/schemas/CommonResponseType"
             }
           }
         }
@@ -30509,6 +31426,18 @@
                       },
                       {
                         "tag": "smart_trader",
+                        "holder_count": 0,
+                        "hold_amount": "0",
+                        "percent_of_supply": 0,
+                        "buy_volume": "0",
+                        "sell_volume": "0",
+                        "buy_volume_usd": "0",
+                        "sell_volume_usd": "0",
+                        "avg_buy_price": "0",
+                        "pnl": "0"
+                      },
+                      {
+                        "tag": "kol",
                         "holder_count": 0,
                         "hold_amount": "0",
                         "percent_of_supply": 0,

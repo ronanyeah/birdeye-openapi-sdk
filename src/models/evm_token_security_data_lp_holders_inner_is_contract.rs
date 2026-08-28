@@ -12,15 +12,17 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// EvmTokenSecurityDataLpHoldersInnerIsContract : Whether the LP holder address is a contract.
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct EvmTokenSecurityDataLpHoldersInnerIsContract {
+/// Whether the LP holder address is a contract.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum EvmTokenSecurityDataLpHoldersInnerIsContract {
+    Integer(i32),
+    Boolean(bool),
 }
 
-impl EvmTokenSecurityDataLpHoldersInnerIsContract {
-    /// Whether the LP holder address is a contract.
-    pub fn new() -> EvmTokenSecurityDataLpHoldersInnerIsContract {
-        EvmTokenSecurityDataLpHoldersInnerIsContract {
-        }
+impl Default for EvmTokenSecurityDataLpHoldersInnerIsContract {
+    fn default() -> Self {
+        Self::Integer(Default::default())
     }
 }
 

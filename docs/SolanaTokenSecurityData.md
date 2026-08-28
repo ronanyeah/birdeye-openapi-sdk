@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **creator_address** | Option<**String**> | Wallet or contract address identified as the token creator or deployer. | [optional]
-**creator_balance** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
-**creator_percentage** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
+**creator_balance** | Option<**serde_json::Value**> |  | [optional]
+**creator_percentage** | Option<**serde_json::Value**> |  | [optional]
 **owner_address** | Option<**String**> | Current token owner or privileged owner address, when the token standard exposes one. | [optional]
-**owner_balance** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
-**owner_percentage** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
-**total_supply** | Option<[**models::SolanaTokenSecurityDataCreatorBalance**](SolanaTokenSecurityDataCreatorBalance.md)> |  | [optional]
+**owner_balance** | Option<**serde_json::Value**> |  | [optional]
+**owner_percentage** | Option<**serde_json::Value**> |  | [optional]
+**total_supply** | Option<**serde_json::Value**> |  | [optional]
 **creator_owner_address** | Option<**String**> | Owner of the creator wallet when that relationship is known. | [optional]
 **owner_of_owner_address** | Option<**String**> | Owner of ownerAddress when Birdeye can resolve a higher-level owner. | [optional]
 **creation_tx** | Option<**String**> | Transaction signature that created the token or mint account. | [optional]

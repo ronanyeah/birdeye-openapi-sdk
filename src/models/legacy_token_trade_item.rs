@@ -23,11 +23,11 @@ pub struct LegacyTokenTradeItem {
     #[serde(rename = "to", skip_serializing_if = "Option::is_none")]
     pub to: Option<models::LegacyAssetMovement>,
     /// Indexed USD price of the base token at the transaction time.
-    #[serde(rename = "basePrice", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub base_price: Option<Option<f64>>,
+    #[serde(rename = "basePrice", skip_serializing_if = "Option::is_none")]
+    pub base_price: Option<f64>,
     /// Indexed USD price of the quote token at the transaction time.
-    #[serde(rename = "quotePrice", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub quote_price: Option<Option<f64>>,
+    #[serde(rename = "quotePrice", skip_serializing_if = "Option::is_none")]
+    pub quote_price: Option<f64>,
     /// Transaction signature or hash.
     #[serde(rename = "txHash", skip_serializing_if = "Option::is_none")]
     pub tx_hash: Option<String>,
@@ -47,17 +47,17 @@ pub struct LegacyTokenTradeItem {
     #[serde(rename = "side", skip_serializing_if = "Option::is_none")]
     pub side: Option<String>,
     /// Optional label for the owner wallet when available.
-    #[serde(rename = "alias", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub alias: Option<Option<String>>,
+    #[serde(rename = "alias", skip_serializing_if = "Option::is_none")]
+    pub alias: Option<String>,
     /// Executed pair price derived from the traded base and quote amounts.
-    #[serde(rename = "pricePair", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub price_pair: Option<Option<f64>>,
+    #[serde(rename = "pricePair", skip_serializing_if = "Option::is_none")]
+    pub price_pair: Option<f64>,
     /// Indexed USD price of the requested token at the transaction time.
-    #[serde(rename = "tokenPrice", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub token_price: Option<Option<f64>>,
+    #[serde(rename = "tokenPrice", skip_serializing_if = "Option::is_none")]
+    pub token_price: Option<f64>,
     /// Pool or market address associated with the trade.
-    #[serde(rename = "poolId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub pool_id: Option<Option<String>>,
+    #[serde(rename = "poolId", skip_serializing_if = "Option::is_none")]
+    pub pool_id: Option<String>,
 }
 
 impl LegacyTokenTradeItem {

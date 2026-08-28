@@ -35,7 +35,7 @@ pub struct TokenWalletTagsTrackerDetailsResponseDataItemsInnerWalletsInner {
     /// Number of sell transactions by the wallet in this bucket.
     #[serde(rename = "tx_sell_count", skip_serializing_if = "Option::is_none")]
     pub tx_sell_count: Option<i32>,
-    /// Wallet tags for this token. Supported tags: `dev`, `sniper`, `smart_trader`.
+    /// Wallet tags for this token. Supported tags: `dev`, `sniper`, `smart_trader`, `kol`.
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tags>>,
     /// True when the wallet is one of the token's top 10 holders. Present only when top_10_holder=true.
@@ -59,7 +59,7 @@ impl TokenWalletTagsTrackerDetailsResponseDataItemsInnerWalletsInner {
         }
     }
 }
-/// Wallet tags for this token. Supported tags: `dev`, `sniper`, `smart_trader`.
+/// Wallet tags for this token. Supported tags: `dev`, `sniper`, `smart_trader`, `kol`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Tags {
     #[serde(rename = "dev")]
@@ -68,6 +68,8 @@ pub enum Tags {
     Sniper,
     #[serde(rename = "smart_trader")]
     SmartTrader,
+    #[serde(rename = "kol")]
+    Kol,
 }
 
 impl Default for Tags {

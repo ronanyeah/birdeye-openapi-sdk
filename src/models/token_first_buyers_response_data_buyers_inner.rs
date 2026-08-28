@@ -43,7 +43,7 @@ pub struct TokenFirstBuyersResponseDataBuyersInner {
     /// Position status of the wallet relative to its initial holding (the amount it held right after its first buy): - `buy_more`: current_holding > initial_holding — the wallet actively bought more (highest conviction). - `hold`: current_holding == initial_holding — the wallet is holding, nothing sold yet. - `sell_partial`: initial_holding × 0.01 < current_holding < initial_holding — the wallet sold a meaningful portion. - `sell_all`: current_holding <= initial_holding × 0.01 — the wallet sold almost everything (≤ 1% dust left).
     #[serde(rename = "position_status", skip_serializing_if = "Option::is_none")]
     pub position_status: Option<PositionStatus>,
-    /// Wallet classification tags. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`. Empty when the wallet carries no tag.
+    /// Wallet classification tags. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`. Empty when the wallet carries no tag.
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tags>>,
 }
@@ -83,7 +83,7 @@ impl Default for PositionStatus {
         Self::BuyMore
     }
 }
-/// Wallet classification tags. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`. Empty when the wallet carries no tag.
+/// Wallet classification tags. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`. Empty when the wallet carries no tag.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Tags {
     #[serde(rename = "bundler")]
@@ -96,6 +96,8 @@ pub enum Tags {
     Dev,
     #[serde(rename = "smart_trader")]
     SmartTrader,
+    #[serde(rename = "kol")]
+    Kol,
 }
 
 impl Default for Tags {

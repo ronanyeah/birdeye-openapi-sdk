@@ -11,8 +11,10 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// DefiLiquidityOhlcTokenResponseData : Liquidity OHLC candle series for the requested token.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DefiLiquidityOhlcTokenResponseData {
+    /// Liquidity candles ordered by timestamp.
     #[serde(rename = "items")]
     pub items: Vec<models::DefiLiquidityOhlcTokenResponseDataItemsInner>,
     /// Internal cursor direction returned for the current result window.
@@ -33,6 +35,7 @@ pub struct DefiLiquidityOhlcTokenResponseData {
 }
 
 impl DefiLiquidityOhlcTokenResponseData {
+    /// Liquidity OHLC candle series for the requested token.
     pub fn new(items: Vec<models::DefiLiquidityOhlcTokenResponseDataItemsInner>, direction: Direction, limit: i32, next_cursor: i32, prev_cursor: i32, has_more: bool) -> DefiLiquidityOhlcTokenResponseData {
         DefiLiquidityOhlcTokenResponseData {
             items,

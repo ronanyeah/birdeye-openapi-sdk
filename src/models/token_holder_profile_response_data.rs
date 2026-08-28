@@ -17,7 +17,7 @@ pub struct TokenHolderProfileResponseData {
     pub token: Option<Box<models::TokenHolderProfileResponseDataToken>>,
     #[serde(rename = "holder_summary", skip_serializing_if = "Option::is_none")]
     pub holder_summary: Option<Box<models::TokenHolderProfileResponseDataHolderSummary>>,
-    /// Breakdown by holder tag, one entry per tag. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`. A tag with no matching holder is still returned, with zeroed metrics.
+    /// Breakdown by holder tag, one entry per tag. Supported tags: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`. A tag with no matching holder is still returned, with zeroed metrics.
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<models::TokenHolderProfileResponseDataTagsInner>>,
 }

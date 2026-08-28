@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TokenWalletTagsTrackerResponseDataGroupsTags : One series per tag, keyed by tag name. Supported tags: `dev`, `sniper`, `smart_trader`. Only the tags requested via the tags parameter are returned. OVERLAPPING: a wallet tagged both dev and sniper is counted in both series, so summing across these keys double-counts. Use tag_combinations when you need a total.
+/// TokenWalletTagsTrackerResponseDataGroupsTags : One series per tag, keyed by tag name. Supported tags: `dev`, `sniper`, `smart_trader`, `kol`. Only the tags requested via the tags parameter are returned. OVERLAPPING: a wallet tagged both dev and sniper is counted in both series, so summing across these keys double-counts. Use tag_combinations when you need a total.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TokenWalletTagsTrackerResponseDataGroupsTags {
     /// Time series of buckets, ordered by time ascending. Buckets with no activity are omitted.
@@ -23,15 +23,19 @@ pub struct TokenWalletTagsTrackerResponseDataGroupsTags {
     /// Time series of buckets, ordered by time ascending. Buckets with no activity are omitted.
     #[serde(rename = "smart_trader", skip_serializing_if = "Option::is_none")]
     pub smart_trader: Option<Vec<models::TokenWalletTagsTrackerResponseDataGroupsTagsDevInner>>,
+    /// Time series of buckets, ordered by time ascending. Buckets with no activity are omitted.
+    #[serde(rename = "kol", skip_serializing_if = "Option::is_none")]
+    pub kol: Option<Vec<models::TokenWalletTagsTrackerResponseDataGroupsTagsDevInner>>,
 }
 
 impl TokenWalletTagsTrackerResponseDataGroupsTags {
-    /// One series per tag, keyed by tag name. Supported tags: `dev`, `sniper`, `smart_trader`. Only the tags requested via the tags parameter are returned. OVERLAPPING: a wallet tagged both dev and sniper is counted in both series, so summing across these keys double-counts. Use tag_combinations when you need a total.
+    /// One series per tag, keyed by tag name. Supported tags: `dev`, `sniper`, `smart_trader`, `kol`. Only the tags requested via the tags parameter are returned. OVERLAPPING: a wallet tagged both dev and sniper is counted in both series, so summing across these keys double-counts. Use tag_combinations when you need a total.
     pub fn new() -> TokenWalletTagsTrackerResponseDataGroupsTags {
         TokenWalletTagsTrackerResponseDataGroupsTags {
             dev: None,
             sniper: None,
             smart_trader: None,
+            kol: None,
         }
     }
 }

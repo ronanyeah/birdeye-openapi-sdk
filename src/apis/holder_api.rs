@@ -570,7 +570,7 @@ pub async fn get_token_v1_holder_positions(configuration: &configuration::Config
     }
 }
 
-/// Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader).
+/// Retrieve holder profile summary for a specified token, including token market data, holder summary, and breakdown by holder tags (bundler, sniper, insider, dev, smart_trader, kol).
 pub async fn get_token_v1_holder_profile(configuration: &configuration::Configuration, token_address: &str, x_chain: Option<&str>, interval: Option<&str>, ui_amount_mode: Option<&str>, include_zero_balance: Option<bool>) -> Result<models::TokenHolderProfileResponse, Error<GetTokenV1HolderProfileError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_token_address = token_address;

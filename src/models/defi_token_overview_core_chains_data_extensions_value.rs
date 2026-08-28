@@ -11,14 +11,17 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct DefiTokenOverviewCoreChainsDataExtensionsValue {
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DefiTokenOverviewCoreChainsDataExtensionsValue {
+    String(String),
+    Number(f64),
+    Boolean(bool),
 }
 
-impl DefiTokenOverviewCoreChainsDataExtensionsValue {
-    pub fn new() -> DefiTokenOverviewCoreChainsDataExtensionsValue {
-        DefiTokenOverviewCoreChainsDataExtensionsValue {
-        }
+impl Default for DefiTokenOverviewCoreChainsDataExtensionsValue {
+    fn default() -> Self {
+        Self::String(Default::default())
     }
 }
 

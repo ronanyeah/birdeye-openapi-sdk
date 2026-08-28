@@ -14,13 +14,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EvmTokenSecurityDataLpHoldersInnerLockedDetailInner {
     #[serde(rename = "amount", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub amount: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub amount: Option<Option<serde_json::Value>>,
     /// ISO-8601 timestamp when this lock tranche unlocks.
-    #[serde(rename = "end_time", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<Option<String>>,
+    #[serde(rename = "end_time", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<String>,
     /// ISO-8601 timestamp when the lock operation was recorded.
-    #[serde(rename = "opt_time", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub opt_time: Option<Option<String>>,
+    #[serde(rename = "opt_time", skip_serializing_if = "Option::is_none")]
+    pub opt_time: Option<String>,
 }
 
 impl EvmTokenSecurityDataLpHoldersInnerLockedDetailInner {

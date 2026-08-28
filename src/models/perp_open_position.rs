@@ -38,8 +38,8 @@ pub struct PerpOpenPosition {
     #[serde(rename = "mark_price", skip_serializing_if = "Option::is_none")]
     pub mark_price: Option<f64>,
     /// Estimated liquidation price of the position when available.
-    #[serde(rename = "liquidation_price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub liquidation_price: Option<Option<f64>>,
+    #[serde(rename = "liquidation_price", skip_serializing_if = "Option::is_none")]
+    pub liquidation_price: Option<f64>,
     /// Margin currently assigned to the position.
     #[serde(rename = "margin_used", skip_serializing_if = "Option::is_none")]
     pub margin_used: Option<f64>,
@@ -47,8 +47,8 @@ pub struct PerpOpenPosition {
     #[serde(rename = "position_value", skip_serializing_if = "Option::is_none")]
     pub position_value: Option<f64>,
     /// Return on equity for the position when the endpoint provides it.
-    #[serde(rename = "roe", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub roe: Option<Option<f64>>,
+    #[serde(rename = "roe", skip_serializing_if = "Option::is_none")]
+    pub roe: Option<f64>,
     /// Signed position size. Positive values indicate net long exposure; negative values indicate net short exposure.
     #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
     pub size: Option<f64>,

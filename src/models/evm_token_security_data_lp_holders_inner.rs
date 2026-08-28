@@ -17,24 +17,24 @@ pub struct EvmTokenSecurityDataLpHoldersInner {
     #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
     pub address: Option<String>,
     /// Human-readable label for the LP holder, such as a locker provider name.
-    #[serde(rename = "tag", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub tag: Option<Option<String>>,
+    #[serde(rename = "tag", skip_serializing_if = "Option::is_none")]
+    pub tag: Option<String>,
     #[serde(rename = "value", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub value: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub value: Option<Option<serde_json::Value>>,
     #[serde(rename = "is_contract", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_contract: Option<Option<Box<models::EvmTokenSecurityDataLpHoldersInnerIsContract>>>,
+    pub is_contract: Option<Option<serde_json::Value>>,
     #[serde(rename = "balance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub balance: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub balance: Option<Option<serde_json::Value>>,
     #[serde(rename = "percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub percent: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub percent: Option<Option<serde_json::Value>>,
     /// Associated NFT positions when the locker or LP position is NFT-based.
-    #[serde(rename = "NFT_list", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub nft_list: Option<Option<Vec<std::collections::HashMap<String, serde_json::Value>>>>,
+    #[serde(rename = "NFT_list", skip_serializing_if = "Option::is_none")]
+    pub nft_list: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
     #[serde(rename = "is_locked", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_locked: Option<Option<Box<models::EvmTokenSecurityDataLpHoldersInnerIsContract>>>,
+    pub is_locked: Option<Option<serde_json::Value>>,
     /// Detailed lock tranches for this LP holder when available.
-    #[serde(rename = "locked_detail", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub locked_detail: Option<Option<Vec<models::EvmTokenSecurityDataLpHoldersInnerLockedDetailInner>>>,
+    #[serde(rename = "locked_detail", skip_serializing_if = "Option::is_none")]
+    pub locked_detail: Option<Vec<models::EvmTokenSecurityDataLpHoldersInnerLockedDetailInner>>,
 }
 
 impl EvmTokenSecurityDataLpHoldersInner {

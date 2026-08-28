@@ -13,16 +13,16 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DefiOhlcvBaseQuoteResponseDataItemsInner {
-    /// Open exchange rate at the start of the candle.
+    /// Open price at the start of the candle.
     #[serde(rename = "o")]
     pub o: f64,
-    /// Highest exchange rate during the candle.
+    /// Highest traded price during the candle.
     #[serde(rename = "h")]
     pub h: f64,
-    /// Lowest exchange rate during the candle.
+    /// Lowest traded price during the candle.
     #[serde(rename = "l")]
     pub l: f64,
-    /// Close exchange rate at the end of the candle.
+    /// Close price at the end of the candle.
     #[serde(rename = "c")]
     pub c: f64,
     /// Traded base-token volume during the candle.
@@ -31,19 +31,25 @@ pub struct DefiOhlcvBaseQuoteResponseDataItemsInner {
     /// Traded quote-token volume during the candle.
     #[serde(rename = "vQuote", skip_serializing_if = "Option::is_none")]
     pub v_quote: Option<f64>,
+    /// Market or pair address the candle belongs to when available.
+    #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
+    pub address: Option<String>,
+    /// Candle interval such as `1m`, `1H`, or `1D`.
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
     /// Unix timestamp in seconds for the candle open time.
     #[serde(rename = "unixTime")]
     pub unix_time: i32,
-    /// Open exchange rate adjusted by scaled UI rules when applicable.
+    /// Open price adjusted by scaled UI rules when applicable.
     #[serde(rename = "scaledO", skip_serializing_if = "Option::is_none")]
     pub scaled_o: Option<f64>,
-    /// High exchange rate adjusted by scaled UI rules when applicable.
+    /// High price adjusted by scaled UI rules when applicable.
     #[serde(rename = "scaledH", skip_serializing_if = "Option::is_none")]
     pub scaled_h: Option<f64>,
-    /// Low exchange rate adjusted by scaled UI rules when applicable.
+    /// Low price adjusted by scaled UI rules when applicable.
     #[serde(rename = "scaledL", skip_serializing_if = "Option::is_none")]
     pub scaled_l: Option<f64>,
-    /// Close exchange rate adjusted by scaled UI rules when applicable.
+    /// Close price adjusted by scaled UI rules when applicable.
     #[serde(rename = "scaledC", skip_serializing_if = "Option::is_none")]
     pub scaled_c: Option<f64>,
     /// Base-token volume adjusted by scaled UI rules when applicable.
@@ -63,6 +69,8 @@ impl DefiOhlcvBaseQuoteResponseDataItemsInner {
             c,
             v_base: None,
             v_quote: None,
+            address: None,
+            r#type: None,
             unix_time,
             scaled_o: None,
             scaled_h: None,

@@ -38,8 +38,8 @@ pub struct WalletTxListResponseSchemaDataValueInner {
     #[serde(rename = "balanceChange", skip_serializing_if = "Option::is_none")]
     pub balance_change: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
     /// Optional human-readable contract or protocol label.
-    #[serde(rename = "contractLabel", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub contract_label: Option<Option<String>>,
+    #[serde(rename = "contractLabel", skip_serializing_if = "Option::is_none")]
+    pub contract_label: Option<String>,
     /// Token transfer events parsed from the transaction.
     #[serde(rename = "tokenTransfers", skip_serializing_if = "Option::is_none")]
     pub token_transfers: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,

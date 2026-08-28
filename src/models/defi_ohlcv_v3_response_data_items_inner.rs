@@ -29,8 +29,8 @@ pub struct DefiOhlcvV3ResponseDataItemsInner {
     #[serde(rename = "v")]
     pub v: f64,
     /// Traded volume converted to USD for the same candle.
-    #[serde(rename = "v_usd")]
-    pub v_usd: f64,
+    #[serde(rename = "v_usd", skip_serializing_if = "Option::is_none")]
+    pub v_usd: Option<f64>,
     /// Token address the candle belongs to.
     #[serde(rename = "address")]
     pub address: String,
@@ -61,14 +61,14 @@ pub struct DefiOhlcvV3ResponseDataItemsInner {
 }
 
 impl DefiOhlcvV3ResponseDataItemsInner {
-    pub fn new(o: f64, h: f64, l: f64, c: f64, v: f64, v_usd: f64, address: String, r#type: String, unix_time: i32, currency: String) -> DefiOhlcvV3ResponseDataItemsInner {
+    pub fn new(o: f64, h: f64, l: f64, c: f64, v: f64, address: String, r#type: String, unix_time: i32, currency: String) -> DefiOhlcvV3ResponseDataItemsInner {
         DefiOhlcvV3ResponseDataItemsInner {
             o,
             h,
             l,
             c,
             v,
-            v_usd,
+            v_usd: None,
             address,
             r#type,
             unix_time,

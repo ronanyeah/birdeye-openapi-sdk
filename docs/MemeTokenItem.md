@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **name** | Option<**String**> | Display name of the token. | [optional]
 **symbol** | Option<**String**> | Ticker symbol of the token. | [optional]
 **decimals** | Option<**i32**> | Number of token decimals. | [optional]
-**extensions** | Option<[**std::collections::HashMap<String, models::DefiTokenOverviewCoreChainsDataExtensionsValue>**](DefiTokenOverviewCoreChainsDataExtensionsValue.md)> | Optional social links and external metadata. | [optional]
+**extensions** | Option<**std::collections::HashMap<String, serde_json::Value>**> | Optional social links and external metadata. | [optional]
 **market_cap** | Option<**f64**> | Current market capitalization in USD. | [optional]
 **fdv** | Option<**f64**> | Fully diluted valuation in USD. | [optional]
 **total_supply** | Option<**f64**> | Current total token supply. | [optional]

@@ -13,36 +13,52 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DefiLiquidityOhlcTokenResponseDataItemsInner {
+    /// Token address this liquidity candle belongs to.
     #[serde(rename = "token")]
     pub token: String,
+    /// Human-readable timestamp for the candle open time.
     #[serde(rename = "timestamp")]
     pub timestamp: chrono::DateTime<chrono::FixedOffset>,
+    /// Unix timestamp in seconds for the candle open time.
     #[serde(rename = "unix_time")]
     pub unix_time: i32,
+    /// Token liquidity in USD at the start of the candle.
     #[serde(rename = "open_liquidity_usd")]
     pub open_liquidity_usd: f64,
+    /// Highest token liquidity in USD reached during the candle.
     #[serde(rename = "high_liquidity_usd")]
     pub high_liquidity_usd: f64,
+    /// Lowest token liquidity in USD reached during the candle.
     #[serde(rename = "low_liquidity_usd")]
     pub low_liquidity_usd: f64,
+    /// Token liquidity in USD at the end of the candle.
     #[serde(rename = "close_liquidity_usd")]
     pub close_liquidity_usd: f64,
+    /// Exit liquidity in USD at the start of the candle.
     #[serde(rename = "open_exit_liquidity_usd")]
     pub open_exit_liquidity_usd: f64,
+    /// Highest exit liquidity in USD reached during the candle.
     #[serde(rename = "high_exit_liquidity_usd")]
     pub high_exit_liquidity_usd: f64,
+    /// Lowest exit liquidity in USD reached during the candle.
     #[serde(rename = "low_exit_liquidity_usd")]
     pub low_exit_liquidity_usd: f64,
+    /// Exit liquidity in USD at the end of the candle.
     #[serde(rename = "close_exit_liquidity_usd")]
     pub close_exit_liquidity_usd: f64,
+    /// Liquidity in USD at the start of the candle across pools paired with top coins, counting both sides of each pool.
     #[serde(rename = "open_stable_liquidity_usd")]
     pub open_stable_liquidity_usd: f64,
+    /// Highest liquidity in USD during the candle across pools paired with top coins, counting both sides of each pool.
     #[serde(rename = "high_stable_liquidity_usd")]
     pub high_stable_liquidity_usd: f64,
+    /// Lowest liquidity in USD during the candle across pools paired with top coins, counting both sides of each pool.
     #[serde(rename = "low_stable_liquidity_usd")]
     pub low_stable_liquidity_usd: f64,
+    /// Liquidity in USD at the end of the candle across pools paired with top coins, counting both sides of each pool.
     #[serde(rename = "close_stable_liquidity_usd")]
     pub close_stable_liquidity_usd: f64,
+    /// Number of token pairs contributing to the liquidity snapshot.
     #[serde(rename = "total_pairs")]
     pub total_pairs: i32,
 }

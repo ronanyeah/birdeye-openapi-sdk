@@ -41,12 +41,12 @@ pub struct DefiOhlcvPairV3ResponseDataItemsInner {
     #[serde(rename = "unix_time")]
     pub unix_time: i32,
     /// Quote currency used for price fields in this candle.
-    #[serde(rename = "currency")]
-    pub currency: String,
+    #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
 }
 
 impl DefiOhlcvPairV3ResponseDataItemsInner {
-    pub fn new(o: f64, h: f64, l: f64, c: f64, v: f64, v_usd: f64, address: String, r#type: String, unix_time: i32, currency: String) -> DefiOhlcvPairV3ResponseDataItemsInner {
+    pub fn new(o: f64, h: f64, l: f64, c: f64, v: f64, v_usd: f64, address: String, r#type: String, unix_time: i32) -> DefiOhlcvPairV3ResponseDataItemsInner {
         DefiOhlcvPairV3ResponseDataItemsInner {
             o,
             h,
@@ -57,7 +57,7 @@ impl DefiOhlcvPairV3ResponseDataItemsInner {
             address,
             r#type,
             unix_time,
-            currency,
+            currency: None,
         }
     }
 }

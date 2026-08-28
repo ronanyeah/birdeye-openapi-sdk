@@ -18,102 +18,102 @@ pub struct SolanaTokenSecurityData {
     #[serde(rename = "creatorAddress", skip_serializing_if = "Option::is_none")]
     pub creator_address: Option<String>,
     #[serde(rename = "creatorBalance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub creator_balance: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub creator_balance: Option<Option<serde_json::Value>>,
     #[serde(rename = "creatorPercentage", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub creator_percentage: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub creator_percentage: Option<Option<serde_json::Value>>,
     /// Current token owner or privileged owner address, when the token standard exposes one.
-    #[serde(rename = "ownerAddress", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner_address: Option<Option<String>>,
+    #[serde(rename = "ownerAddress", skip_serializing_if = "Option::is_none")]
+    pub owner_address: Option<String>,
     #[serde(rename = "ownerBalance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner_balance: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub owner_balance: Option<Option<serde_json::Value>>,
     #[serde(rename = "ownerPercentage", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner_percentage: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub owner_percentage: Option<Option<serde_json::Value>>,
     #[serde(rename = "totalSupply", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub total_supply: Option<Option<Box<models::SolanaTokenSecurityDataCreatorBalance>>>,
+    pub total_supply: Option<Option<serde_json::Value>>,
     /// Owner of the creator wallet when that relationship is known.
-    #[serde(rename = "creatorOwnerAddress", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub creator_owner_address: Option<Option<String>>,
+    #[serde(rename = "creatorOwnerAddress", skip_serializing_if = "Option::is_none")]
+    pub creator_owner_address: Option<String>,
     /// Owner of ownerAddress when Birdeye can resolve a higher-level owner.
-    #[serde(rename = "ownerOfOwnerAddress", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub owner_of_owner_address: Option<Option<String>>,
+    #[serde(rename = "ownerOfOwnerAddress", skip_serializing_if = "Option::is_none")]
+    pub owner_of_owner_address: Option<String>,
     /// Transaction signature that created the token or mint account.
-    #[serde(rename = "creationTx", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub creation_tx: Option<Option<String>>,
+    #[serde(rename = "creationTx", skip_serializing_if = "Option::is_none")]
+    pub creation_tx: Option<String>,
     /// Unix timestamp in seconds when the token was created.
-    #[serde(rename = "creationTime", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub creation_time: Option<Option<i32>>,
+    #[serde(rename = "creationTime", skip_serializing_if = "Option::is_none")]
+    pub creation_time: Option<i32>,
     /// Solana slot when the token was created.
-    #[serde(rename = "creationSlot", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub creation_slot: Option<Option<i32>>,
+    #[serde(rename = "creationSlot", skip_serializing_if = "Option::is_none")]
+    pub creation_slot: Option<i32>,
     /// Transaction signature for the mint or initial issuance event.
-    #[serde(rename = "mintTx", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub mint_tx: Option<Option<String>>,
+    #[serde(rename = "mintTx", skip_serializing_if = "Option::is_none")]
+    pub mint_tx: Option<String>,
     /// Unix timestamp in seconds of the mint or issuance event.
-    #[serde(rename = "mintTime", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub mint_time: Option<Option<i32>>,
+    #[serde(rename = "mintTime", skip_serializing_if = "Option::is_none")]
+    pub mint_time: Option<i32>,
     /// Solana slot of the mint or issuance event.
-    #[serde(rename = "mintSlot", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub mint_slot: Option<Option<i32>>,
+    #[serde(rename = "mintSlot", skip_serializing_if = "Option::is_none")]
+    pub mint_slot: Option<i32>,
     /// Metaplex update authority that can modify on-chain token metadata.
-    #[serde(rename = "metaplexUpdateAuthority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub metaplex_update_authority: Option<Option<String>>,
+    #[serde(rename = "metaplexUpdateAuthority", skip_serializing_if = "Option::is_none")]
+    pub metaplex_update_authority: Option<String>,
     /// Owner of the Metaplex update authority, when resolvable.
-    #[serde(rename = "metaplexOwnerUpdateAuthority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub metaplex_owner_update_authority: Option<Option<String>>,
+    #[serde(rename = "metaplexOwnerUpdateAuthority", skip_serializing_if = "Option::is_none")]
+    pub metaplex_owner_update_authority: Option<String>,
     /// Current token balance held by the Metaplex update authority.
-    #[serde(rename = "metaplexUpdateAuthorityBalance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub metaplex_update_authority_balance: Option<Option<f64>>,
+    #[serde(rename = "metaplexUpdateAuthorityBalance", skip_serializing_if = "Option::is_none")]
+    pub metaplex_update_authority_balance: Option<f64>,
     /// Share of total supply held by the Metaplex update authority. Multiply by 100 if you need percent display.
-    #[serde(rename = "metaplexUpdateAuthorityPercent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub metaplex_update_authority_percent: Option<Option<f64>>,
+    #[serde(rename = "metaplexUpdateAuthorityPercent", skip_serializing_if = "Option::is_none")]
+    pub metaplex_update_authority_percent: Option<f64>,
     /// Whether token metadata is still mutable.
-    #[serde(rename = "mutableMetadata", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub mutable_metadata: Option<Option<bool>>,
+    #[serde(rename = "mutableMetadata", skip_serializing_if = "Option::is_none")]
+    pub mutable_metadata: Option<bool>,
     /// Combined token balance held by the top 10 holder accounts.
-    #[serde(rename = "top10HolderBalance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub top10_holder_balance: Option<Option<f64>>,
+    #[serde(rename = "top10HolderBalance", skip_serializing_if = "Option::is_none")]
+    pub top10_holder_balance: Option<f64>,
     /// Combined share of total supply held by the top 10 holder accounts.
-    #[serde(rename = "top10HolderPercent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub top10_holder_percent: Option<Option<f64>>,
+    #[serde(rename = "top10HolderPercent", skip_serializing_if = "Option::is_none")]
+    pub top10_holder_percent: Option<f64>,
     /// Combined token balance held by the top 10 unique users after deduplicating related holder accounts.
-    #[serde(rename = "top10UserBalance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub top10_user_balance: Option<Option<f64>>,
+    #[serde(rename = "top10UserBalance", skip_serializing_if = "Option::is_none")]
+    pub top10_user_balance: Option<f64>,
     /// Combined share of total supply held by the top 10 unique users.
-    #[serde(rename = "top10UserPercent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub top10_user_percent: Option<Option<f64>>,
+    #[serde(rename = "top10UserPercent", skip_serializing_if = "Option::is_none")]
+    pub top10_user_percent: Option<f64>,
     /// Birdeye trust heuristic for whether the token is recognized as the intended or canonical asset.
-    #[serde(rename = "isTrueToken", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_true_token: Option<Option<bool>>,
+    #[serde(rename = "isTrueToken", skip_serializing_if = "Option::is_none")]
+    pub is_true_token: Option<bool>,
     /// Birdeye heuristic flag for likely imitation or spoofed tokens.
-    #[serde(rename = "fakeToken", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub fake_token: Option<Option<bool>>,
+    #[serde(rename = "fakeToken", skip_serializing_if = "Option::is_none")]
+    pub fake_token: Option<bool>,
     /// List of pre-market or pre-launch holders when such attribution is available.
     #[serde(rename = "preMarketHolder", skip_serializing_if = "Option::is_none")]
     pub pre_market_holder: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
     /// Lock metadata for the token or related pool when supported.
-    #[serde(rename = "lockInfo", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub lock_info: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "lockInfo", skip_serializing_if = "Option::is_none")]
+    pub lock_info: Option<std::collections::HashMap<String, serde_json::Value>>,
     /// Whether the token can be frozen by a privileged authority.
-    #[serde(rename = "freezeable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub freezeable: Option<Option<bool>>,
+    #[serde(rename = "freezeable", skip_serializing_if = "Option::is_none")]
+    pub freezeable: Option<bool>,
     /// Authority address that can freeze token accounts on supported token standards.
-    #[serde(rename = "freezeAuthority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub freeze_authority: Option<Option<String>>,
+    #[serde(rename = "freezeAuthority", skip_serializing_if = "Option::is_none")]
+    pub freeze_authority: Option<String>,
     /// Whether transfer fees are enabled for the token.
-    #[serde(rename = "transferFeeEnable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub transfer_fee_enable: Option<Option<bool>>,
+    #[serde(rename = "transferFeeEnable", skip_serializing_if = "Option::is_none")]
+    pub transfer_fee_enable: Option<bool>,
     /// Transfer fee configuration object for supported token standards.
-    #[serde(rename = "transferFeeData", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub transfer_fee_data: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "transferFeeData", skip_serializing_if = "Option::is_none")]
+    pub transfer_fee_data: Option<std::collections::HashMap<String, serde_json::Value>>,
     /// Whether this asset uses the Token-2022 program.
-    #[serde(rename = "isToken2022", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_token2022: Option<Option<bool>>,
+    #[serde(rename = "isToken2022", skip_serializing_if = "Option::is_none")]
+    pub is_token2022: Option<bool>,
     /// Whether the token is configured as non-transferable.
-    #[serde(rename = "nonTransferable", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub non_transferable: Option<Option<bool>>,
+    #[serde(rename = "nonTransferable", skip_serializing_if = "Option::is_none")]
+    pub non_transferable: Option<bool>,
     /// Whether the token appears on Jupiter's strict list.
-    #[serde(rename = "jupStrictList", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub jup_strict_list: Option<Option<bool>>,
+    #[serde(rename = "jupStrictList", skip_serializing_if = "Option::is_none")]
+    pub jup_strict_list: Option<bool>,
 }
 
 impl SolanaTokenSecurityData {

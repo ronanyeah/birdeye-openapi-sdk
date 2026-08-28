@@ -13,14 +13,19 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DefiLiquidityHistoryTokenResponseDataItemsInner {
+    /// Unix timestamp in seconds for this liquidity snapshot.
     #[serde(rename = "unix_time")]
     pub unix_time: i32,
+    /// Total token liquidity in USD at this timestamp.
     #[serde(rename = "liquidity_usd")]
     pub liquidity_usd: f64,
+    /// Estimated exit liquidity in USD at this timestamp.
     #[serde(rename = "exit_liquidity_usd")]
     pub exit_liquidity_usd: f64,
+    /// Liquidity in USD at this timestamp across pools paired with top coins, counting both sides of each pool.
     #[serde(rename = "stable_liquidity_usd")]
     pub stable_liquidity_usd: f64,
+    /// Number of token pairs contributing to the liquidity snapshot.
     #[serde(rename = "total_pairs")]
     pub total_pairs: i32,
 }

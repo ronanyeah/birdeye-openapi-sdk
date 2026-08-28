@@ -35,19 +35,19 @@ pub struct LegacyAssetMovement {
     #[serde(rename = "uiAmount", skip_serializing_if = "Option::is_none")]
     pub ui_amount: Option<f64>,
     /// Indexed USD price for this token at the exact transaction time when available.
-    #[serde(rename = "price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub price: Option<Option<f64>>,
+    #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
+    pub price: Option<f64>,
     /// Closest indexed USD price near the transaction time when the exact trade-time price is unavailable.
-    #[serde(rename = "nearestPrice", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub nearest_price: Option<Option<f64>>,
+    #[serde(rename = "nearestPrice", skip_serializing_if = "Option::is_none")]
+    pub nearest_price: Option<f64>,
     #[serde(rename = "changeAmount", skip_serializing_if = "Option::is_none")]
     pub change_amount: Option<Box<models::LegacyAssetMovementAmount>>,
     /// Signed human-readable balance change for this leg.
     #[serde(rename = "uiChangeAmount", skip_serializing_if = "Option::is_none")]
     pub ui_change_amount: Option<f64>,
     /// Optional fee metadata for this leg.
-    #[serde(rename = "feeInfo", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub fee_info: Option<Option<std::collections::HashMap<String, serde_json::Value>>>,
+    #[serde(rename = "feeInfo", skip_serializing_if = "Option::is_none")]
+    pub fee_info: Option<std::collections::HashMap<String, serde_json::Value>>,
     /// Low-level event type for this leg such as `log`, `burn`, `mintTo`, or `transfer`.
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
@@ -61,8 +61,8 @@ pub struct LegacyAssetMovement {
     #[serde(rename = "isScaledUiToken", skip_serializing_if = "Option::is_none")]
     pub is_scaled_ui_token: Option<bool>,
     /// Scaled UI multiplier for Token-2022 assets when available.
-    #[serde(rename = "multiplier", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub multiplier: Option<Option<f64>>,
+    #[serde(rename = "multiplier", skip_serializing_if = "Option::is_none")]
+    pub multiplier: Option<f64>,
 }
 
 impl LegacyAssetMovement {

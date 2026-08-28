@@ -14,14 +14,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MemeTokenItemMemeInfoCreatedAt {
     /// Block timestamp in Unix seconds for the recorded event.
-    #[serde(rename = "block_time", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub block_time: Option<Option<i32>>,
+    #[serde(rename = "block_time", skip_serializing_if = "Option::is_none")]
+    pub block_time: Option<i32>,
     /// Solana slot for the recorded event.
-    #[serde(rename = "slot", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub slot: Option<Option<i32>>,
+    #[serde(rename = "slot", skip_serializing_if = "Option::is_none")]
+    pub slot: Option<i32>,
     /// Transaction signature that recorded the event.
-    #[serde(rename = "tx_hash", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub tx_hash: Option<Option<String>>,
+    #[serde(rename = "tx_hash", skip_serializing_if = "Option::is_none")]
+    pub tx_hash: Option<String>,
 }
 
 impl MemeTokenItemMemeInfoCreatedAt {

@@ -11,13 +11,16 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// DefiLatestTokenLiquidityResponseData : Latest liquidity snapshots for the requested tokens.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DefiLatestTokenLiquidityResponseData {
+    /// Latest liquidity items for each requested token.
     #[serde(rename = "items")]
     pub items: Vec<models::DefiLatestTokenLiquidityResponseDataItemsInner>,
 }
 
 impl DefiLatestTokenLiquidityResponseData {
+    /// Latest liquidity snapshots for the requested tokens.
     pub fn new(items: Vec<models::DefiLatestTokenLiquidityResponseDataItemsInner>) -> DefiLatestTokenLiquidityResponseData {
         DefiLatestTokenLiquidityResponseData {
             items,

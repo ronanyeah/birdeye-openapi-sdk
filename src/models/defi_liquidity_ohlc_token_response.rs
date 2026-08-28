@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DefiLiquidityOhlcTokenResponse {
+    /// Whether the request completed successfully.
     #[serde(rename = "success")]
     pub success: bool,
     #[serde(rename = "data")]

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **fdv** | Option<**f64**> | Fully diluted valuation based on total supply and latest price. | [optional]
 **total_supply** | Option<**f64**> | Total token supply. On Solana Token-2022 scaled UI mode this may be scaled for display. | [optional]
 **circulating_supply** | Option<**f64**> | Circulating token supply. On Solana Token-2022 scaled UI mode this may be scaled for display. | [optional]
-**extensions** | Option<[**std::collections::HashMap<String, models::DefiTokenOverviewCoreChainsDataExtensionsValue>**](DefiTokenOverviewCoreChainsDataExtensionsValue.md)> | Optional token metadata links and external identifiers. | [optional]
+**extensions** | Option<**std::collections::HashMap<String, serde_json::Value>**> | Optional token metadata links and external identifiers. | [optional]
 **logo_uri_alt** | Option<**String**> | Logo image URL for the token. | [optional]
 **liquidity** | Option<**f64**> | Current token liquidity in USD. | [optional]
 **last_trade_unix_time** | Option<**i32**> | Unix timestamp in seconds of the latest observed trade. | [optional]

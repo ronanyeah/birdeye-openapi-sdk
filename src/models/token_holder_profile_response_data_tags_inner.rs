@@ -74,6 +74,8 @@ pub enum Tag {
     Dev,
     #[serde(rename = "smart_trader")]
     SmartTrader,
+    #[serde(rename = "kol")]
+    Kol,
 }
 
 impl Default for Tag {

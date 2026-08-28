@@ -13,70 +13,103 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DefiLiquidityOhlcPairResponseDataItemsInner {
+    /// Pair address this liquidity candle belongs to.
     #[serde(rename = "pair_address")]
     pub pair_address: String,
+    /// Base token mint or contract address for the pair.
     #[serde(rename = "base_mint")]
     pub base_mint: String,
+    /// Quote token mint or contract address for the pair.
     #[serde(rename = "quote_mint")]
     pub quote_mint: String,
+    /// Human-readable timestamp for the candle open time.
     #[serde(rename = "timestamp")]
     pub timestamp: chrono::DateTime<chrono::FixedOffset>,
+    /// Unix timestamp in seconds for the candle open time.
     #[serde(rename = "unix_time")]
     pub unix_time: i32,
+    /// Pair liquidity in USD at the start of the candle.
     #[serde(rename = "open_liquidity_usd")]
     pub open_liquidity_usd: f64,
+    /// Highest pair liquidity in USD reached during the candle.
     #[serde(rename = "high_liquidity_usd")]
     pub high_liquidity_usd: f64,
+    /// Lowest pair liquidity in USD reached during the candle.
     #[serde(rename = "low_liquidity_usd")]
     pub low_liquidity_usd: f64,
+    /// Pair liquidity in USD at the end of the candle.
     #[serde(rename = "close_liquidity_usd")]
     pub close_liquidity_usd: f64,
+    /// Raw base-token reserve balance at the start of the candle.
     #[serde(rename = "open_base_balance")]
     pub open_base_balance: f64,
+    /// Highest raw base-token reserve balance during the candle.
     #[serde(rename = "high_base_balance")]
     pub high_base_balance: f64,
+    /// Lowest raw base-token reserve balance during the candle.
     #[serde(rename = "low_base_balance")]
     pub low_base_balance: f64,
+    /// Raw base-token reserve balance at the end of the candle.
     #[serde(rename = "close_base_balance")]
     pub close_base_balance: f64,
+    /// Raw quote-token reserve balance at the start of the candle.
     #[serde(rename = "open_quote_balance")]
     pub open_quote_balance: f64,
+    /// Highest raw quote-token reserve balance during the candle.
     #[serde(rename = "high_quote_balance")]
     pub high_quote_balance: f64,
+    /// Lowest raw quote-token reserve balance during the candle.
     #[serde(rename = "low_quote_balance")]
     pub low_quote_balance: f64,
+    /// Raw quote-token reserve balance at the end of the candle.
     #[serde(rename = "close_quote_balance")]
     pub close_quote_balance: f64,
+    /// UI-formatted base-token reserve amount at the start of the candle.
     #[serde(rename = "open_base_amount_ui", skip_serializing_if = "Option::is_none")]
     pub open_base_amount_ui: Option<f64>,
+    /// Highest UI-formatted base-token reserve amount during the candle.
     #[serde(rename = "high_base_amount_ui", skip_serializing_if = "Option::is_none")]
     pub high_base_amount_ui: Option<f64>,
+    /// Lowest UI-formatted base-token reserve amount during the candle.
     #[serde(rename = "low_base_amount_ui", skip_serializing_if = "Option::is_none")]
     pub low_base_amount_ui: Option<f64>,
+    /// UI-formatted base-token reserve amount at the end of the candle.
     #[serde(rename = "close_base_amount_ui", skip_serializing_if = "Option::is_none")]
     pub close_base_amount_ui: Option<f64>,
+    /// UI-formatted quote-token reserve amount at the start of the candle.
     #[serde(rename = "open_quote_amount_ui", skip_serializing_if = "Option::is_none")]
     pub open_quote_amount_ui: Option<f64>,
+    /// Highest UI-formatted quote-token reserve amount during the candle.
     #[serde(rename = "high_quote_amount_ui", skip_serializing_if = "Option::is_none")]
     pub high_quote_amount_ui: Option<f64>,
+    /// Lowest UI-formatted quote-token reserve amount during the candle.
     #[serde(rename = "low_quote_amount_ui", skip_serializing_if = "Option::is_none")]
     pub low_quote_amount_ui: Option<f64>,
+    /// UI-formatted quote-token reserve amount at the end of the candle.
     #[serde(rename = "close_quote_amount_ui", skip_serializing_if = "Option::is_none")]
     pub close_quote_amount_ui: Option<f64>,
+    /// Base token price in USD at the start of the candle.
     #[serde(rename = "base_open_price")]
     pub base_open_price: f64,
+    /// Highest base token price in USD during the candle.
     #[serde(rename = "base_high_price")]
     pub base_high_price: f64,
+    /// Lowest base token price in USD during the candle.
     #[serde(rename = "base_low_price")]
     pub base_low_price: f64,
+    /// Base token price in USD at the end of the candle.
     #[serde(rename = "base_close_price")]
     pub base_close_price: f64,
+    /// Quote token price in USD at the start of the candle.
     #[serde(rename = "quote_open_price")]
     pub quote_open_price: f64,
+    /// Highest quote token price in USD during the candle.
     #[serde(rename = "quote_high_price")]
     pub quote_high_price: f64,
+    /// Lowest quote token price in USD during the candle.
     #[serde(rename = "quote_low_price")]
     pub quote_low_price: f64,
+    /// Quote token price in USD at the end of the candle.
     #[serde(rename = "quote_close_price")]
     pub quote_close_price: f64,
 }

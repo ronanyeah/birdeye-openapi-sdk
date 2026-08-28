@@ -40,7 +40,7 @@ pub struct DefiTokenOverviewCoreChainsData {
     pub circulating_supply: Option<f64>,
     /// Optional token metadata links and external identifiers.
     #[serde(rename = "extensions", skip_serializing_if = "Option::is_none")]
-    pub extensions: Option<std::collections::HashMap<String, models::DefiTokenOverviewCoreChainsDataExtensionsValue>>,
+    pub extensions: Option<std::collections::HashMap<String, serde_json::Value>>,
     /// Logo image URL for the token.
     #[serde(rename = "logoURI", skip_serializing_if = "Option::is_none")]
     pub logo_uri_alt: Option<String>,

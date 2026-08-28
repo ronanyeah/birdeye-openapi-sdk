@@ -63,8 +63,8 @@ pub struct WalletTokenHolding {
     #[serde(rename = "isScaledUiToken", skip_serializing_if = "Option::is_none")]
     pub is_scaled_ui_token: Option<bool>,
     /// Scaled UI multiplier for Token-2022 assets when available.
-    #[serde(rename = "multiplier", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub multiplier: Option<Option<f64>>,
+    #[serde(rename = "multiplier", skip_serializing_if = "Option::is_none")]
+    pub multiplier: Option<f64>,
 }
 
 impl WalletTokenHolding {

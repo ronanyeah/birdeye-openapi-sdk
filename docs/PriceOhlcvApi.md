@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 ## get_defi_historical_price_unix
 
-> models::CommonResponseType get_defi_historical_price_unix(address, x_chain, unixtime, ui_amount_mode)
+> models::DefiHistoryPriceUnixResponse get_defi_historical_price_unix(address, x_chain, unixtime, ui_amount_mode)
 Price - Historical by unix time
 
 Retrieve historical price by unix timestamp.
@@ -42,7 +42,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::CommonResponseType**](CommonResponseType.md)
+[**models::DefiHistoryPriceUnixResponse**](DefiHistoryPriceUnixResponse.md)
 
 ### Authorization
 

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **l** | **f64** | Lowest traded price during the candle. | 
 **c** | **f64** | Close price at the end of the candle. | 
 **v** | **f64** | Traded token volume during the candle. | 
-**v_usd** | **f64** | Traded volume converted to USD for the same candle. | 
+**v_usd** | Option<**f64**> | Traded volume converted to USD for the same candle. | [optional]
 **address** | **String** | Token address the candle belongs to. | 
 **r#type** | **String** | Candle interval such as `1s`, `1m`, `1H`, or `1D`. | 
 **unix_time** | **i32** | Unix timestamp in seconds for the candle open time. | 

@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **buy_count** | Option<**i32**> | Number of buy transactions made by this wallet | [optional]
 **sell_count** | Option<**i32**> | Number of sell transactions made by this wallet | [optional]
 **first_trade_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> | Timestamp of this wallet's first trade on the token (ISO 8601, UTC) | [optional]
-**labels** | Option<**Vec<Labels>**> | Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`. (enum: bundler, sniper, insider, dev, smart_trader) | [optional]
+**labels** | Option<**Vec<Labels>**> | Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`. (enum: bundler, sniper, insider, dev, smart_trader, kol) | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

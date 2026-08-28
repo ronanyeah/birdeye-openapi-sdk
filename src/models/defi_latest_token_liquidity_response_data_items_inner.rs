@@ -13,14 +13,19 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DefiLatestTokenLiquidityResponseDataItemsInner {
+    /// Token address for this liquidity snapshot.
     #[serde(rename = "token")]
     pub token: String,
+    /// Current token liquidity in USD.
     #[serde(rename = "liquidity_usd")]
     pub liquidity_usd: f64,
+    /// Current estimated exit liquidity in USD.
     #[serde(rename = "exit_liquidity_usd")]
     pub exit_liquidity_usd: f64,
+    /// Current liquidity in USD across pools paired with top coins, counting both sides of each pool.
     #[serde(rename = "stable_liquidity_usd")]
     pub stable_liquidity_usd: f64,
+    /// Latest token price used alongside the liquidity snapshot when available.
     #[serde(rename = "price")]
     pub price: f64,
 }

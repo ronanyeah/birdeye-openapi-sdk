@@ -30,7 +30,7 @@ pub struct MemeTokenItem {
     pub decimals: Option<i32>,
     /// Optional social links and external metadata.
     #[serde(rename = "extensions", skip_serializing_if = "Option::is_none")]
-    pub extensions: Option<std::collections::HashMap<String, models::DefiTokenOverviewCoreChainsDataExtensionsValue>>,
+    pub extensions: Option<std::collections::HashMap<String, serde_json::Value>>,
     /// Current market capitalization in USD.
     #[serde(rename = "market_cap", skip_serializing_if = "Option::is_none")]
     pub market_cap: Option<f64>,
@@ -67,8 +67,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_1m_usd", skip_serializing_if = "Option::is_none")]
     pub volume_1m_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 1m window.
-    #[serde(rename = "volume_1m_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_1m_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_1m_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_1m_change_percent: Option<f64>,
     /// Percentage change in token price versus 1m ago.
     #[serde(rename = "price_change_1m_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_1m_percent: Option<f64>,
@@ -76,8 +76,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_5m_usd", skip_serializing_if = "Option::is_none")]
     pub volume_5m_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 5m window.
-    #[serde(rename = "volume_5m_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_5m_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_5m_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_5m_change_percent: Option<f64>,
     /// Percentage change in token price versus 5m ago.
     #[serde(rename = "price_change_5m_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_5m_percent: Option<f64>,
@@ -85,8 +85,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_30m_usd", skip_serializing_if = "Option::is_none")]
     pub volume_30m_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 30m window.
-    #[serde(rename = "volume_30m_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_30m_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_30m_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_30m_change_percent: Option<f64>,
     /// Percentage change in token price versus 30m ago.
     #[serde(rename = "price_change_30m_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_30m_percent: Option<f64>,
@@ -94,8 +94,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_1h_usd", skip_serializing_if = "Option::is_none")]
     pub volume_1h_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 1h window.
-    #[serde(rename = "volume_1h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_1h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_1h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_1h_change_percent: Option<f64>,
     /// Percentage change in token price versus 1h ago.
     #[serde(rename = "price_change_1h_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_1h_percent: Option<f64>,
@@ -103,8 +103,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_2h_usd", skip_serializing_if = "Option::is_none")]
     pub volume_2h_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 2h window.
-    #[serde(rename = "volume_2h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_2h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_2h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_2h_change_percent: Option<f64>,
     /// Percentage change in token price versus 2h ago.
     #[serde(rename = "price_change_2h_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_2h_percent: Option<f64>,
@@ -112,8 +112,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_4h_usd", skip_serializing_if = "Option::is_none")]
     pub volume_4h_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 4h window.
-    #[serde(rename = "volume_4h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_4h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_4h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_4h_change_percent: Option<f64>,
     /// Percentage change in token price versus 4h ago.
     #[serde(rename = "price_change_4h_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_4h_percent: Option<f64>,
@@ -121,8 +121,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_8h_usd", skip_serializing_if = "Option::is_none")]
     pub volume_8h_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 8h window.
-    #[serde(rename = "volume_8h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_8h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_8h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_8h_change_percent: Option<f64>,
     /// Percentage change in token price versus 8h ago.
     #[serde(rename = "price_change_8h_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_8h_percent: Option<f64>,
@@ -130,8 +130,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_24h_usd", skip_serializing_if = "Option::is_none")]
     pub volume_24h_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 24h window.
-    #[serde(rename = "volume_24h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_24h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_24h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_24h_change_percent: Option<f64>,
     /// Percentage change in token price versus 24h ago.
     #[serde(rename = "price_change_24h_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_24h_percent: Option<f64>,
@@ -139,8 +139,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_7d_usd", skip_serializing_if = "Option::is_none")]
     pub volume_7d_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 7d window.
-    #[serde(rename = "volume_7d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_7d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_7d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_7d_change_percent: Option<f64>,
     /// Percentage change in token price versus 7d ago.
     #[serde(rename = "price_change_7d_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_7d_percent: Option<f64>,
@@ -148,8 +148,8 @@ pub struct MemeTokenItem {
     #[serde(rename = "volume_30d_usd", skip_serializing_if = "Option::is_none")]
     pub volume_30d_usd: Option<f64>,
     /// Percentage change in USD trading volume versus the previous 30d window.
-    #[serde(rename = "volume_30d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_30d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_30d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_30d_change_percent: Option<f64>,
     /// Percentage change in token price versus 30d ago.
     #[serde(rename = "price_change_30d_percent", skip_serializing_if = "Option::is_none")]
     pub price_change_30d_percent: Option<f64>,
@@ -187,80 +187,80 @@ pub struct MemeTokenItem {
     #[serde(rename = "buy_24h", skip_serializing_if = "Option::is_none")]
     pub buy_24h: Option<i32>,
     /// Percentage change in buy-side trade count versus the previous 24h window.
-    #[serde(rename = "buy_24h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub buy_24h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "buy_24h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub buy_24h_change_percent: Option<f64>,
     /// Buy-side USD volume during the latest 24h window.
     #[serde(rename = "volume_buy_24h_usd", skip_serializing_if = "Option::is_none")]
     pub volume_buy_24h_usd: Option<f64>,
     /// Percentage change in buy-side USD volume versus the previous 24h window.
-    #[serde(rename = "volume_buy_24h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_buy_24h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_buy_24h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_buy_24h_change_percent: Option<f64>,
     /// Sell-side trade count during the latest 24h window.
     #[serde(rename = "sell_24h", skip_serializing_if = "Option::is_none")]
     pub sell_24h: Option<i32>,
     /// Percentage change in sell-side trade count versus the previous 24h window.
-    #[serde(rename = "sell_24h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub sell_24h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "sell_24h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub sell_24h_change_percent: Option<f64>,
     /// Sell-side USD volume during the latest 24h window.
     #[serde(rename = "volume_sell_24h_usd", skip_serializing_if = "Option::is_none")]
     pub volume_sell_24h_usd: Option<f64>,
     /// Percentage change in sell-side USD volume versus the previous 24h window.
-    #[serde(rename = "volume_sell_24h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_sell_24h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_sell_24h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_sell_24h_change_percent: Option<f64>,
     /// Buy-side trade count during the latest 7d window.
     #[serde(rename = "buy_7d", skip_serializing_if = "Option::is_none")]
     pub buy_7d: Option<i32>,
     /// Percentage change in buy-side trade count versus the previous 7d window.
-    #[serde(rename = "buy_7d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub buy_7d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "buy_7d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub buy_7d_change_percent: Option<f64>,
     /// Buy-side USD volume during the latest 7d window.
     #[serde(rename = "volume_buy_7d_usd", skip_serializing_if = "Option::is_none")]
     pub volume_buy_7d_usd: Option<f64>,
     /// Percentage change in buy-side USD volume versus the previous 7d window.
-    #[serde(rename = "volume_buy_7d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_buy_7d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_buy_7d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_buy_7d_change_percent: Option<f64>,
     /// Sell-side trade count during the latest 7d window.
     #[serde(rename = "sell_7d", skip_serializing_if = "Option::is_none")]
     pub sell_7d: Option<i32>,
     /// Percentage change in sell-side trade count versus the previous 7d window.
-    #[serde(rename = "sell_7d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub sell_7d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "sell_7d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub sell_7d_change_percent: Option<f64>,
     /// Sell-side USD volume during the latest 7d window.
     #[serde(rename = "volume_sell_7d_usd", skip_serializing_if = "Option::is_none")]
     pub volume_sell_7d_usd: Option<f64>,
     /// Percentage change in sell-side USD volume versus the previous 7d window.
-    #[serde(rename = "volume_sell_7d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_sell_7d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_sell_7d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_sell_7d_change_percent: Option<f64>,
     /// Buy-side trade count during the latest 30d window.
     #[serde(rename = "buy_30d", skip_serializing_if = "Option::is_none")]
     pub buy_30d: Option<i32>,
     /// Percentage change in buy-side trade count versus the previous 30d window.
-    #[serde(rename = "buy_30d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub buy_30d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "buy_30d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub buy_30d_change_percent: Option<f64>,
     /// Buy-side USD volume during the latest 30d window.
     #[serde(rename = "volume_buy_30d_usd", skip_serializing_if = "Option::is_none")]
     pub volume_buy_30d_usd: Option<f64>,
     /// Percentage change in buy-side USD volume versus the previous 30d window.
-    #[serde(rename = "volume_buy_30d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_buy_30d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_buy_30d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_buy_30d_change_percent: Option<f64>,
     /// Sell-side trade count during the latest 30d window.
     #[serde(rename = "sell_30d", skip_serializing_if = "Option::is_none")]
     pub sell_30d: Option<i32>,
     /// Percentage change in sell-side trade count versus the previous 30d window.
-    #[serde(rename = "sell_30d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub sell_30d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "sell_30d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub sell_30d_change_percent: Option<f64>,
     /// Sell-side USD volume during the latest 30d window.
     #[serde(rename = "volume_sell_30d_usd", skip_serializing_if = "Option::is_none")]
     pub volume_sell_30d_usd: Option<f64>,
     /// Percentage change in sell-side USD volume versus the previous 30d window.
-    #[serde(rename = "volume_sell_30d_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub volume_sell_30d_change_percent: Option<Option<f64>>,
+    #[serde(rename = "volume_sell_30d_change_percent", skip_serializing_if = "Option::is_none")]
+    pub volume_sell_30d_change_percent: Option<f64>,
     /// Number of distinct wallets that traded the token during the latest 24-hour window.
     #[serde(rename = "unique_wallet_24h", skip_serializing_if = "Option::is_none")]
     pub unique_wallet_24h: Option<i32>,
     /// Percentage change in distinct trading wallets versus the previous 24-hour window.
-    #[serde(rename = "unique_wallet_24h_change_percent", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub unique_wallet_24h_change_percent: Option<Option<f64>>,
+    #[serde(rename = "unique_wallet_24h_change_percent", skip_serializing_if = "Option::is_none")]
+    pub unique_wallet_24h_change_percent: Option<f64>,
 }
 
 impl MemeTokenItem {

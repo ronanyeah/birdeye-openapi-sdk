@@ -14,20 +14,20 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MemeTokenItemMemeInfoPool {
     /// Pool address associated with the meme token launch.
-    #[serde(rename = "address", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub address: Option<Option<String>>,
+    #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
+    pub address: Option<String>,
     /// Observed SOL reserves in the bonding curve or launch pool.
-    #[serde(rename = "real_sol_reserves", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub real_sol_reserves: Option<Option<String>>,
+    #[serde(rename = "real_sol_reserves", skip_serializing_if = "Option::is_none")]
+    pub real_sol_reserves: Option<String>,
     /// Observed token reserves in the launch pool.
-    #[serde(rename = "real_token_reserves", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub real_token_reserves: Option<Option<String>>,
+    #[serde(rename = "real_token_reserves", skip_serializing_if = "Option::is_none")]
+    pub real_token_reserves: Option<String>,
     /// Virtual token reserves used by the launch mechanism when applicable.
-    #[serde(rename = "virtual_token_reserves", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub virtual_token_reserves: Option<Option<String>>,
+    #[serde(rename = "virtual_token_reserves", skip_serializing_if = "Option::is_none")]
+    pub virtual_token_reserves: Option<String>,
     /// Total token supply tracked by the launch pool.
-    #[serde(rename = "token_total_supply", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub token_total_supply: Option<Option<String>>,
+    #[serde(rename = "token_total_supply", skip_serializing_if = "Option::is_none")]
+    pub token_total_supply: Option<String>,
 }
 
 impl MemeTokenItemMemeInfoPool {

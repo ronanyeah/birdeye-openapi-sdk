@@ -23,11 +23,11 @@ pub struct BlockchainTokenMetadataMultipleResponseDataValueOneOf {
     #[serde(rename = "is_initialized", skip_serializing_if = "Option::is_none")]
     pub is_initialized: Option<bool>,
     /// Current mint authority, if minting is still allowed.
-    #[serde(rename = "mint_authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub mint_authority: Option<Option<String>>,
+    #[serde(rename = "mint_authority", skip_serializing_if = "Option::is_none")]
+    pub mint_authority: Option<String>,
     /// Current freeze authority, if freezing is supported.
-    #[serde(rename = "freeze_authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub freeze_authority: Option<Option<String>>,
+    #[serde(rename = "freeze_authority", skip_serializing_if = "Option::is_none")]
+    pub freeze_authority: Option<String>,
     /// Whether the mint is classified as an NFT.
     #[serde(rename = "is_nft", skip_serializing_if = "Option::is_none")]
     pub is_nft: Option<bool>,
@@ -35,8 +35,8 @@ pub struct BlockchainTokenMetadataMultipleResponseDataValueOneOf {
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
     /// Metaplex update authority that can change metadata.
-    #[serde(rename = "update_authority", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub update_authority: Option<Option<String>>,
+    #[serde(rename = "update_authority", skip_serializing_if = "Option::is_none")]
+    pub update_authority: Option<String>,
     /// Token or NFT name from metadata.
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -59,8 +59,8 @@ pub struct BlockchainTokenMetadataMultipleResponseDataValueOneOf {
     #[serde(rename = "is_mutable", skip_serializing_if = "Option::is_none")]
     pub is_mutable: Option<bool>,
     /// Edition nonce when the mint is part of a Metaplex master-edition flow.
-    #[serde(rename = "edition_nonce", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub edition_nonce: Option<Option<i32>>,
+    #[serde(rename = "edition_nonce", skip_serializing_if = "Option::is_none")]
+    pub edition_nonce: Option<i32>,
     /// Metaplex token standard classification.
     #[serde(rename = "token_standard", skip_serializing_if = "Option::is_none")]
     pub token_standard: Option<String>,

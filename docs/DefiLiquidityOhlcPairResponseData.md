@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**items** | [**Vec<models::DefiLiquidityOhlcPairResponseDataItemsInner>**](DefiLiquidityOhlcPairResponseDataItemsInner.md) |  | 
+**items** | [**Vec<models::DefiLiquidityOhlcPairResponseDataItemsInner>**](DefiLiquidityOhlcPairResponseDataItemsInner.md) | Liquidity candles ordered by timestamp. | 
 **direction** | **Direction** | Internal cursor direction returned for the current result window. (enum: next, prev) | 
 **limit** | **i32** | Number of candles requested from the upstream liquidity data service. | 
 **next_cursor** | **i32** | Unix timestamp cursor for the next page of newer candles. | 

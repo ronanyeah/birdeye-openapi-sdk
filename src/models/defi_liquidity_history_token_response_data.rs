@@ -11,8 +11,10 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// DefiLiquidityHistoryTokenResponseData : Historical liquidity snapshots for the requested token.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DefiLiquidityHistoryTokenResponseData {
+    /// Historical liquidity points ordered by timestamp.
     #[serde(rename = "items")]
     pub items: Vec<models::DefiLiquidityHistoryTokenResponseDataItemsInner>,
     /// Internal cursor direction returned for the current result window.
@@ -33,6 +35,7 @@ pub struct DefiLiquidityHistoryTokenResponseData {
 }
 
 impl DefiLiquidityHistoryTokenResponseData {
+    /// Historical liquidity snapshots for the requested token.
     pub fn new(items: Vec<models::DefiLiquidityHistoryTokenResponseDataItemsInner>, direction: Direction, limit: i32, next_cursor: i32, prev_cursor: i32, has_more: bool) -> DefiLiquidityHistoryTokenResponseData {
         DefiLiquidityHistoryTokenResponseData {
             items,

@@ -14,11 +14,11 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MemeTokenItemMemeInfoUpdatedAt {
     /// Transaction signature of the last tracked metadata update.
-    #[serde(rename = "tx_hash", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub tx_hash: Option<Option<String>>,
+    #[serde(rename = "tx_hash", skip_serializing_if = "Option::is_none")]
+    pub tx_hash: Option<String>,
     /// Slot of the last tracked metadata update.
-    #[serde(rename = "slot", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub slot: Option<Option<i32>>,
+    #[serde(rename = "slot", skip_serializing_if = "Option::is_none")]
+    pub slot: Option<i32>,
 }
 
 impl MemeTokenItemMemeInfoUpdatedAt {

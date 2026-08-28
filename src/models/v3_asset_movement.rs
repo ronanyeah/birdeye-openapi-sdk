@@ -27,8 +27,8 @@ pub struct V3AssetMovement {
     #[serde(rename = "decimals", skip_serializing_if = "Option::is_none")]
     pub decimals: Option<i32>,
     /// Indexed USD price of the token at the transaction time.
-    #[serde(rename = "price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub price: Option<Option<f64>>,
+    #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
+    pub price: Option<f64>,
     #[serde(rename = "amount", skip_serializing_if = "Option::is_none")]
     pub amount: Option<Box<models::LegacyAssetMovementAmount>>,
     /// Human-readable token amount after decimals are applied.
@@ -38,8 +38,8 @@ pub struct V3AssetMovement {
     #[serde(rename = "ui_change_amount", skip_serializing_if = "Option::is_none")]
     pub ui_change_amount: Option<f64>,
     /// Closest indexed USD price near the transaction time when available.
-    #[serde(rename = "nearest_price", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub nearest_price: Option<Option<f64>>,
+    #[serde(rename = "nearest_price", skip_serializing_if = "Option::is_none")]
+    pub nearest_price: Option<f64>,
     #[serde(rename = "change_amount", skip_serializing_if = "Option::is_none")]
     pub change_amount: Option<Box<models::LegacyAssetMovementAmount>>,
     /// Low-level event type for this leg such as `split`, `burn`, or `transfer`.
@@ -52,8 +52,8 @@ pub struct V3AssetMovement {
     #[serde(rename = "is_scaled_ui_token", skip_serializing_if = "Option::is_none")]
     pub is_scaled_ui_token: Option<bool>,
     /// Scaled UI multiplier for Token-2022 assets when available.
-    #[serde(rename = "multiplier", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub multiplier: Option<Option<f64>>,
+    #[serde(rename = "multiplier", skip_serializing_if = "Option::is_none")]
+    pub multiplier: Option<f64>,
 }
 
 impl V3AssetMovement {

@@ -12,15 +12,17 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// WalletTxListResponseSchemaDataValueInnerBlockNumber : Block or slot number.
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct WalletTxListResponseSchemaDataValueInnerBlockNumber {
+/// Block or slot number.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum WalletTxListResponseSchemaDataValueInnerBlockNumber {
+    Integer(i32),
+    String(String),
 }
 
-impl WalletTxListResponseSchemaDataValueInnerBlockNumber {
-    /// Block or slot number.
-    pub fn new() -> WalletTxListResponseSchemaDataValueInnerBlockNumber {
-        WalletTxListResponseSchemaDataValueInnerBlockNumber {
-        }
+impl Default for WalletTxListResponseSchemaDataValueInnerBlockNumber {
+    fn default() -> Self {
+        Self::Integer(Default::default())
     }
 }
 

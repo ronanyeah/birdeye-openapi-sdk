@@ -49,7 +49,7 @@ pub struct TokenHolderPositionResponseDataInner {
     /// Timestamp of this wallet's first trade on the token (ISO 8601, UTC)
     #[serde(rename = "first_trade_at", skip_serializing_if = "Option::is_none")]
     pub first_trade_at: Option<chrono::DateTime<chrono::FixedOffset>>,
-    /// Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`.
+    /// Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`.
     #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
     pub labels: Option<Vec<Labels>>,
 }
@@ -73,7 +73,7 @@ impl TokenHolderPositionResponseDataInner {
         }
     }
 }
-/// Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`.
+/// Labels associated with this wallet for the given token. Supported labels: `bundler`, `sniper`, `insider`, `dev`, `smart_trader`, `kol`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Labels {
     #[serde(rename = "bundler")]
@@ -86,6 +86,8 @@ pub enum Labels {
     Dev,
     #[serde(rename = "smart_trader")]
     SmartTrader,
+    #[serde(rename = "kol")]
+    Kol,
 }
 
 impl Default for Labels {

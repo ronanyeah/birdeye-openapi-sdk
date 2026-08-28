@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **address** | **String** | Token mint or contract address. | 
-**liquidity** | **f64** | Current token liquidity in USD. | 
+**liquidity** | Option<**f64**> | Current token liquidity in USD. | [optional]
 **last_trade_unix_time** | **f64** | Unix timestamp in seconds of the latest observed trade. | 
 **last_trade_human_time** | **String** | Human-readable timestamp of the latest observed trade. | 
 **price** | **f64** | Latest token price in USD. | 
