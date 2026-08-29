@@ -1,8 +1,6 @@
 [package]
-name = "birdeye-openapi"
+name = "birdeye-openapi-sdk"
 version = "0.1.0"
-authors = ["OpenAPI Generator team and contributors"]
-description = "Merged spec compiled from docs.birdeye.so per-endpoint OpenAPI documents."
 edition = "2024"
 
 [dependencies]
